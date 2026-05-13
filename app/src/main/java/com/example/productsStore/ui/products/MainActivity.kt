@@ -11,6 +11,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.productsstore.data.ProductRepository
 import com.example.productsstore.databinding.ActivityProductsBinding
+import com.example.productsstore.ui.detail.ProductDetailActivity
 import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.launch
 
@@ -24,7 +25,9 @@ class MainActivity : AppCompatActivity() {
         ProductsViewModel.Factory(ProductRepository(), pageSize)
     }
 
-    private val adapter = ProductListAdapter(onItemClick = { })
+    private val adapter = ProductListAdapter { id ->
+        startActivity(ProductDetailActivity.intent(this, id))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

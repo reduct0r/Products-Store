@@ -19,6 +19,11 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".ui.detail.ProductDetailActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.products.MainActivity" />
     </application>
 
 </manifest>
