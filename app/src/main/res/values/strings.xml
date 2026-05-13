@@ -1,3 +1,6 @@
 <resources>
     <string name="app_name">ProductsStore</string>
+    <string name="products_title">Товары</string>
+    <string name="product_price_format">%.2f</string>
+    <string name="retry">Повторить</string>
 </resources>
