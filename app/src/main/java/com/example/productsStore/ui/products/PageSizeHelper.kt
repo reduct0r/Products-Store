@@ -1,11 +1,7 @@
-package com.example.productsstore.ui.products
+package com.example.productsStore.ui.products
 
 import android.util.DisplayMetrics
 
-/**
- * N ≈ (высота экрана / высота карточки) × 2 — см. задание.
- * Высота карточки задана в dp и должна соответствовать [item_product.xml].
- */
 object PageSizeHelper {
 
     private const val CARD_HEIGHT_DP = 88f

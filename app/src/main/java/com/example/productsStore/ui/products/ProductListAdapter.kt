@@ -1,11 +1,12 @@
-package com.example.productsstore.ui.products
+package com.example.productsStore.ui.products
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.example.productsstore.databinding.ItemProductBinding
+import com.example.productsStore.R
+import com.example.productsStore.databinding.ItemProductBinding
 
 class ProductListAdapter(
     private val onItemClick: (Int) -> Unit,
@@ -30,7 +31,7 @@ class ProductListAdapter(
             binding.productId.text = item.id.toString()
             binding.productTitle.text = item.title
             binding.productPrice.text = binding.root.context.getString(
-                com.example.productsstore.R.string.product_price_format,
+                R.string.product_price_format,
                 item.price,
             )
             binding.productBrand.text = item.brand

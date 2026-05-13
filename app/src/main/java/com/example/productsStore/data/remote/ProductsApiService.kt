@@ -1,7 +1,7 @@
-package com.example.productsstore.data.remote
+package com.example.productsStore.data.remote
 
-import com.example.productsstore.data.remote.dto.ProductDetailDto
-import com.example.productsstore.data.remote.dto.ProductsPageDto
+import com.example.productsStore.data.remote.dto.ProductDetailDto
+import com.example.productsStore.data.remote.dto.ProductsPageDto
 import retrofit2.http.GET
 import retrofit2.http.Path
 import retrofit2.http.Query

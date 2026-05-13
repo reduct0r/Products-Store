@@ -1,6 +1,6 @@
-package com.example.productsstore.ui.products
+package com.example.productsStore.ui.products
 
-import com.example.productsstore.domain.model.ProductSummary
+import com.example.productsStore.domain.model.ProductSummary
 
 data class ProductCardUi(
     val id: Int,

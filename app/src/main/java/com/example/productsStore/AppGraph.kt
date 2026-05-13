@@ -1,10 +1,10 @@
-package com.example.productsstore
+package com.example.productsStore
 
-import com.example.productsstore.data.NetworkModule
-import com.example.productsstore.data.repository.ProductsRepositoryImpl
-import com.example.productsstore.domain.repository.ProductsRepository
-import com.example.productsstore.domain.usecase.GetProductDetailUseCase
-import com.example.productsstore.domain.usecase.GetProductsPageUseCase
+import com.example.productsStore.data.NetworkModule
+import com.example.productsStore.data.repository.ProductsRepositoryImpl
+import com.example.productsStore.domain.repository.ProductsRepository
+import com.example.productsStore.domain.usecase.GetProductDetailUseCase
+import com.example.productsStore.domain.usecase.GetProductsPageUseCase
 
 /**
  * Простая композиция зависимостей без DI-фреймворка: domain ← data.

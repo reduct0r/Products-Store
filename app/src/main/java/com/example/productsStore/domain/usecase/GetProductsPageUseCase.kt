@@ -1,7 +1,7 @@
-package com.example.productsstore.domain.usecase
+package com.example.productsStore.domain.usecase
 
-import com.example.productsstore.domain.model.ProductsPage
-import com.example.productsstore.domain.repository.ProductsRepository
+import com.example.productsStore.domain.model.ProductsPage
+import com.example.productsStore.domain.repository.ProductsRepository
 
 class GetProductsPageUseCase(
     private val repository: ProductsRepository,

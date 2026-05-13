@@ -1,7 +1,7 @@
-package com.example.productsstore.domain.repository
+package com.example.productsStore.domain.repository
 
-import com.example.productsstore.domain.model.ProductDetail
-import com.example.productsstore.domain.model.ProductsPage
+import com.example.productsStore.domain.model.ProductDetail
+import com.example.productsStore.domain.model.ProductsPage
 
 interface ProductsRepository {
     suspend fun getProductsPage(skip: Int, limit: Int): ProductsPage

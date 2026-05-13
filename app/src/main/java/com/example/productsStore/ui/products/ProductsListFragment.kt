@@ -1,23 +1,30 @@
-package com.example.productsstore.ui.products
+package com.example.productsStore.ui.products
 
 import android.os.Bundle
-import androidx.activity.viewModels
-import androidx.appcompat.app.AppCompatActivity
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.core.os.bundleOf
 import androidx.core.view.isVisible
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.example.productsstore.AppGraph
-import com.example.productsstore.databinding.ActivityProductsBinding
-import com.example.productsstore.ui.detail.ProductDetailActivity
+import com.example.productsStore.AppGraph
+import com.example.productsStore.R
+import com.example.productsStore.databinding.FragmentProductsListBinding
+import com.example.productsStore.ui.ARG_PRODUCT_ID
 import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.launch
 
-class MainActivity : AppCompatActivity() {
+class ProductsListFragment : Fragment() {
 
-    private lateinit var binding: ActivityProductsBinding
+    private var _binding: FragmentProductsListBinding? = null
+    private val binding get() = _binding!!
 
     private val pageSize by lazy { PageSizeHelper.initialPageSize(resources.displayMetrics) }
 
@@ -26,40 +33,53 @@ class MainActivity : AppCompatActivity() {
     }
 
     private val adapter = ProductListAdapter { id ->
-        startActivity(ProductDetailActivity.intent(this, id))
+        findNavController().navigate(
+            R.id.action_productsListFragment_to_productDetailFragment,
+            bundleOf(ARG_PRODUCT_ID to id),
+        )
     }
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        binding = ActivityProductsBinding.inflate(layoutInflater)
-        setContentView(binding.root)
-        setSupportActionBar(binding.toolbar)
-        supportActionBar?.setTitle(com.example.productsstore.R.string.products_title)
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?,
+    ): View {
+        _binding = FragmentProductsListBinding.inflate(inflater, container, false)
+        return binding.root
+    }
 
-        binding.recycler.layoutManager = LinearLayoutManager(this)
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        binding.recycler.layoutManager = LinearLayoutManager(requireContext())
         binding.recycler.adapter = adapter
         binding.recycler.addOnScrollListener(PaginationScrollListener(pageSize) { viewModel.loadMore() })
 
         binding.retryButton.setOnClickListener { viewModel.retry() }
 
-        lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.STARTED) {
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.state.collect { render(it) }
             }
         }
     }
 
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
+
     private fun render(state: ProductsListState) {
-        binding.progress.isVisible = state.isLoading
-        binding.loadingMore.isVisible = state.isLoadingMore
-        binding.errorGroup.isVisible = state.error != null && !state.isLoading
-        binding.errorText.text = state.error.orEmpty()
-        binding.recycler.isVisible = state.error == null || state.items.isNotEmpty()
+        val b = _binding ?: return
+        b.progress.isVisible = state.isLoading
+        b.loadingMore.isVisible = state.isLoadingMore
+        b.errorGroup.isVisible = state.error != null && !state.isLoading
+        b.errorText.text = state.error.orEmpty()
+        b.recycler.isVisible = state.error == null || state.items.isNotEmpty()
         adapter.submitList(state.items)
 
         val footer = state.footerError
         if (!footer.isNullOrBlank()) {
-            Snackbar.make(binding.root, footer, Snackbar.LENGTH_LONG).show()
+            Snackbar.make(b.root, footer, Snackbar.LENGTH_LONG).show()
             viewModel.acknowledgeFooterError()
         }
     }
@@ -82,4 +102,5 @@ class MainActivity : AppCompatActivity() {
             }
         }
     }
+
 }

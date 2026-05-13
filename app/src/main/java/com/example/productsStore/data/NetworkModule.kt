@@ -1,6 +1,6 @@
-package com.example.productsstore.data
+package com.example.productsStore.data
 
-import com.example.productsstore.data.remote.ProductsApiService
+import com.example.productsStore.data.remote.ProductsApiService
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit

@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "com.example.productsstore"
+    namespace = "com.example.productsStore"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.example.productsstore"
+        applicationId = "com.example.productsStore"
         minSdk = 28
         targetSdk = 34
         versionCode = 1
@@ -50,4 +50,7 @@ dependencies {
     implementation(libs.retrofit.converter.gson)
     implementation(libs.okhttp.logging)
     implementation(libs.androidx.recyclerview)
+    implementation(libs.androidx.fragment.ktx)
+    implementation(libs.androidx.navigation.fragment)
+    implementation(libs.androidx.navigation.ui)
 }

@@ -1,10 +1,10 @@
-package com.example.productsstore.data.repository
+package com.example.productsStore.data.repository
 
-import com.example.productsstore.data.mapper.toDomain
-import com.example.productsstore.data.remote.ProductsApiService
-import com.example.productsstore.domain.model.ProductDetail
-import com.example.productsstore.domain.model.ProductsPage
-import com.example.productsstore.domain.repository.ProductsRepository
+import com.example.productsStore.data.mapper.toDomain
+import com.example.productsStore.data.remote.ProductsApiService
+import com.example.productsStore.domain.model.ProductDetail
+import com.example.productsStore.domain.model.ProductsPage
+import com.example.productsStore.domain.repository.ProductsRepository
 
 class ProductsRepositoryImpl(
     private val api: ProductsApiService,

@@ -1,4 +1,4 @@
-package com.example.productsstore.data.remote.dto
+package com.example.productsStore.data.remote.dto
 
 import com.google.gson.annotations.SerializedName
 

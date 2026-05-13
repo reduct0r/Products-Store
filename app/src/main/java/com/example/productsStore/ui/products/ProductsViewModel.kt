@@ -1,9 +1,9 @@
-package com.example.productsstore.ui.products
+package com.example.productsStore.ui.products
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import com.example.productsstore.domain.usecase.GetProductsPageUseCase
+import com.example.productsStore.domain.usecase.GetProductsPageUseCase
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
