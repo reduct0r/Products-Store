@@ -15,7 +15,9 @@ data class ProductsListState(
     val totalOnServer: Int = 0,
     val loadedCount: Int = 0,
     val isLoading: Boolean = false,
+    val isLoadingMore: Boolean = false,
     val error: String? = null,
+    val footerError: String? = null,
     val pageSize: Int,
 )
 
@@ -33,7 +35,14 @@ class ProductsViewModel(
 
     private fun loadFirstPage() {
         viewModelScope.launch {
-            _state.update { it.copy(isLoading = true, error = null) }
+            _state.update {
+                it.copy(
+                    isLoading = true,
+                    error = null,
+                    footerError = null,
+                    isLoadingMore = false,
+                )
+            }
             runCatching { repository.fetchProductPage(skip = 0, limit = pageSize) }
                 .onSuccess { page ->
                     _state.update {
@@ -57,8 +66,45 @@ class ProductsViewModel(
         }
     }
 
+    fun loadMore() {
+        val snapshot = _state.value
+        if (snapshot.isLoading || snapshot.isLoadingMore) return
+        if (snapshot.loadedCount >= snapshot.totalOnServer) return
+        if (snapshot.items.isEmpty()) return
+
+        viewModelScope.launch {
+            _state.update { it.copy(isLoadingMore = true, footerError = null) }
+            val skip = snapshot.loadedCount
+            runCatching { repository.fetchProductPage(skip = skip, limit = pageSize) }
+                .onSuccess { page ->
+                    _state.update { cur ->
+                        val appended = page.items.map { dto -> dto.toCardUi() }
+                        val merged = (cur.items + appended).distinctBy { card -> card.id }
+                        cur.copy(
+                            items = merged,
+                            loadedCount = cur.loadedCount + page.items.size,
+                            isLoadingMore = false,
+                            footerError = null,
+                        )
+                    }
+                }
+                .onFailure { e ->
+                    _state.update {
+                        it.copy(
+                            isLoadingMore = false,
+                            footerError = e.message ?: "Не удалось подгрузить",
+                        )
+                    }
+                }
+        }
+    }
+
+    fun acknowledgeFooterError() {
+        _state.update { it.copy(footerError = null) }
+    }
+
     fun retry() {
-        if (_state.value.items.isEmpty() && !_state.value.isLoading) {
+        if (!_state.value.isLoading && _state.value.items.isEmpty()) {
             loadFirstPage()
         }
     }
