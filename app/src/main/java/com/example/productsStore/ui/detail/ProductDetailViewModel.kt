@@ -3,6 +3,7 @@ package com.example.productsStore.ui.detail
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.example.productsStore.R
 import com.example.productsStore.domain.model.ProductDetail
 import com.example.productsStore.domain.usecase.GetProductDetailUseCase
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -34,7 +35,7 @@ class ProductDetailViewModel(
             runCatching { getProductDetail(productId) }
                 .onSuccess { detail -> _state.value = ProductDetailState.Content(detail) }
                 .onFailure { e ->
-                    _state.value = ProductDetailState.Error(e.message ?: "Ошибка загрузки")
+                    _state.value = ProductDetailState.Error(e.message ?: R.string.load_error.toString())
                 }
         }
     }

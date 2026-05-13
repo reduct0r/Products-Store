@@ -3,6 +3,7 @@ package com.example.productsStore.ui.products
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.example.productsStore.R
 import com.example.productsStore.domain.usecase.GetProductsPageUseCase
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -59,7 +60,7 @@ class ProductsViewModel(
                     _state.update {
                         it.copy(
                             isLoading = false,
-                            error = e.message ?: "Ошибка загрузки",
+                            error = e.message ?: R.string.load_error.toString(),
                         )
                     }
                 }
@@ -92,7 +93,7 @@ class ProductsViewModel(
                     _state.update {
                         it.copy(
                             isLoadingMore = false,
-                            footerError = e.message ?: "Не удалось подгрузить",
+                            footerError = e.message ?: R.string.load_error.toString(),
                         )
                     }
                 }

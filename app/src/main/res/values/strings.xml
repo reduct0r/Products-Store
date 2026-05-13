@@ -13,4 +13,5 @@
     <string name="detail_label_availability">Доступность</string>
     <string name="detail_label_warranty">Гарантия</string>
     <string name="retry">Повторить</string>
+    <string name="load_error">Ошибка загрузки</string>
 </resources>
