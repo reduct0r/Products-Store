@@ -3,7 +3,7 @@ package com.example.productsstore.ui.products
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import com.example.productsstore.data.ProductRepository
+import com.example.productsstore.domain.usecase.GetProductsPageUseCase
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -22,7 +22,7 @@ data class ProductsListState(
 )
 
 class ProductsViewModel(
-    private val repository: ProductRepository,
+    private val getProductsPage: GetProductsPageUseCase,
     private val pageSize: Int,
 ) : ViewModel() {
 
@@ -43,11 +43,11 @@ class ProductsViewModel(
                     isLoadingMore = false,
                 )
             }
-            runCatching { repository.fetchProductPage(skip = 0, limit = pageSize) }
+            runCatching { getProductsPage(skip = 0, limit = pageSize) }
                 .onSuccess { page ->
                     _state.update {
                         it.copy(
-                            items = page.items.map { dto -> dto.toCardUi() },
+                            items = page.items.map { summary -> summary.toCardUi() },
                             totalOnServer = page.total,
                             loadedCount = page.items.size,
                             isLoading = false,
@@ -75,10 +75,10 @@ class ProductsViewModel(
         viewModelScope.launch {
             _state.update { it.copy(isLoadingMore = true, footerError = null) }
             val skip = snapshot.loadedCount
-            runCatching { repository.fetchProductPage(skip = skip, limit = pageSize) }
+            runCatching { getProductsPage(skip = skip, limit = pageSize) }
                 .onSuccess { page ->
                     _state.update { cur ->
-                        val appended = page.items.map { dto -> dto.toCardUi() }
+                        val appended = page.items.map { summary -> summary.toCardUi() }
                         val merged = (cur.items + appended).distinctBy { card -> card.id }
                         cur.copy(
                             items = merged,
@@ -110,13 +110,13 @@ class ProductsViewModel(
     }
 
     class Factory(
-        private val repository: ProductRepository,
+        private val getProductsPage: GetProductsPageUseCase,
         private val pageSize: Int,
     ) : ViewModelProvider.Factory {
         @Suppress("UNCHECKED_CAST")
         override fun <T : ViewModel> create(modelClass: Class<T>): T {
             require(modelClass.isAssignableFrom(ProductsViewModel::class.java))
-            return ProductsViewModel(repository, pageSize) as T
+            return ProductsViewModel(getProductsPage, pageSize) as T
         }
     }
 }

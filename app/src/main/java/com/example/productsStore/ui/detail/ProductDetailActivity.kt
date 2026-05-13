@@ -9,7 +9,7 @@ import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import com.example.productsstore.data.ProductRepository
+import com.example.productsstore.AppGraph
 import com.example.productsstore.databinding.ActivityProductDetailBinding
 import kotlinx.coroutines.launch
 
@@ -22,7 +22,7 @@ class ProductDetailActivity : AppCompatActivity() {
     }
 
     private val viewModel: ProductDetailViewModel by viewModels {
-        ProductDetailViewModel.Factory(ProductRepository(), productId)
+        ProductDetailViewModel.Factory(AppGraph.getProductDetailUseCase, productId)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

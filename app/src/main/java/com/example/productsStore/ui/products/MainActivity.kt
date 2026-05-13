@@ -9,7 +9,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.example.productsstore.data.ProductRepository
+import com.example.productsstore.AppGraph
 import com.example.productsstore.databinding.ActivityProductsBinding
 import com.example.productsstore.ui.detail.ProductDetailActivity
 import com.google.android.material.snackbar.Snackbar
@@ -22,7 +22,7 @@ class MainActivity : AppCompatActivity() {
     private val pageSize by lazy { PageSizeHelper.initialPageSize(resources.displayMetrics) }
 
     private val viewModel: ProductsViewModel by viewModels {
-        ProductsViewModel.Factory(ProductRepository(), pageSize)
+        ProductsViewModel.Factory(AppGraph.getProductsPageUseCase, pageSize)
     }
 
     private val adapter = ProductListAdapter { id ->

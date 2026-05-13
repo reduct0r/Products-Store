@@ -1,6 +1,6 @@
 package com.example.productsstore.ui.products
 
-import com.example.productsstore.data.remote.dto.ProductSummaryDto
+import com.example.productsstore.domain.model.ProductSummary
 
 data class ProductCardUi(
     val id: Int,
@@ -9,7 +9,7 @@ data class ProductCardUi(
     val brand: String,
 )
 
-fun ProductSummaryDto.toCardUi(): ProductCardUi = ProductCardUi(
+fun ProductSummary.toCardUi(): ProductCardUi = ProductCardUi(
     id = id,
     title = title,
     price = price,
