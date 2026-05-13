@@ -4,6 +4,7 @@ import com.example.productsStore.data.remote.dto.ProductDetailDto
 import com.example.productsStore.data.remote.dto.ProductSummaryDto
 import com.example.productsStore.domain.model.ProductDetail
 import com.example.productsStore.domain.model.ProductSummary
+
 internal fun ProductSummaryDto.toDomain(): ProductSummary = ProductSummary(
     id = id,
     title = title,

@@ -6,9 +6,6 @@ import com.example.productsStore.domain.repository.ProductsRepository
 import com.example.productsStore.domain.usecase.GetProductDetailUseCase
 import com.example.productsStore.domain.usecase.GetProductsPageUseCase
 
-/**
- * Простая композиция зависимостей без DI-фреймворка: domain ← data.
- */
 object AppGraph {
 
     private val productsRepository: ProductsRepository by lazy {
