@@ -13,6 +13,7 @@ import kotlin.coroutines.cancellation.CancellationException
 class ProductsRepositoryImpl(
     private val api: ProductsApiService,
     private val productDetailDao: ProductDetailDao,
+    private val nowMillis: () -> Long = { System.currentTimeMillis() },
 ) : ProductsRepository {
 
     override suspend fun getProductsPage(skip: Int, limit: Int): ProductsPage {
@@ -28,7 +29,7 @@ class ProductsRepositoryImpl(
     }
 
     override suspend fun getProductById(id: Int): ProductDetailResult {
-        val now = System.currentTimeMillis()
+        val now = nowMillis()
         val cached = productDetailDao.getById(id)
 
         if (cached != null && ProductDetailCachePolicy.isFresh(cached.cachedAt, now)) {
