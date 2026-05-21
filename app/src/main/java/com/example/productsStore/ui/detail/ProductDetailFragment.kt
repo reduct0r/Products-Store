@@ -64,26 +64,34 @@ class ProductDetailFragment : Fragment() {
     }
 
     private fun render(state: ProductDetailState) {
-        val b = _binding ?: return
-        b.progress.isVisible = state is ProductDetailState.Loading
-        b.errorGroup.isVisible = state is ProductDetailState.Error
-        b.scrollContent.isVisible = state is ProductDetailState.Content
-
-        when (state) {
-            is ProductDetailState.Error -> {
-                b.errorText.text = state.message.asString(requireContext())
+        if (_binding == null) return
+        with(binding) {
+            when (state) {
+                ProductDetailState.Loading -> {
+                    progress.isVisible = true
+                    errorGroup.isVisible = false
+                    scrollContent.isVisible = false
+                }
+                is ProductDetailState.Error -> {
+                    progress.isVisible = false
+                    errorGroup.isVisible = true
+                    scrollContent.isVisible = false
+                    errorText.text = state.message.asString(requireContext())
+                }
+                is ProductDetailState.Content -> {
+                    progress.isVisible = false
+                    errorGroup.isVisible = false
+                    scrollContent.isVisible = true
+                    val p = state.product
+                    detailTitle.text = p.title
+                    detailDescription.text = p.description
+                    detailRating.text = getString(R.string.detail_rating_format, p.rating)
+                    detailPrice.text = getString(R.string.product_price_format, p.price)
+                    detailWeight.text = getString(R.string.detail_weight_format, p.weight)
+                    detailAvailability.text = p.availabilityStatus
+                    detailWarranty.text = p.warrantyInformation
+                }
             }
-            is ProductDetailState.Content -> {
-                val p = state.product
-                b.detailTitle.text = p.title
-                b.detailDescription.text = p.description
-                b.detailRating.text = getString(R.string.detail_rating_format, p.rating)
-                b.detailPrice.text = getString(R.string.product_price_format, p.price)
-                b.detailWeight.text = getString(R.string.detail_weight_format, p.weight)
-                b.detailAvailability.text = p.availabilityStatus
-                b.detailWarranty.text = p.warrantyInformation
-            }
-            ProductDetailState.Loading -> Unit
         }
     }
 }
