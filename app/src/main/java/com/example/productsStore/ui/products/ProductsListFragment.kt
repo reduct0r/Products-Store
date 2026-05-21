@@ -18,6 +18,7 @@ import com.example.productsStore.AppGraph
 import com.example.productsStore.R
 import com.example.productsStore.databinding.FragmentProductsListBinding
 import com.example.productsStore.ui.ARG_PRODUCT_ID
+import com.example.productsStore.ui.asString
 import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.launch
 
@@ -73,13 +74,13 @@ class ProductsListFragment : Fragment() {
         b.progress.isVisible = state.isLoading
         b.loadingMore.isVisible = state.isLoadingMore
         b.errorGroup.isVisible = state.error != null && !state.isLoading
-        b.errorText.text = state.error.orEmpty()
+        b.errorText.text = state.error?.asString(requireContext()).orEmpty()
         b.recycler.isVisible = state.error == null || state.items.isNotEmpty()
         adapter.submitList(state.items)
 
         val footer = state.footerError
-        if (!footer.isNullOrBlank()) {
-            Snackbar.make(b.root, footer, Snackbar.LENGTH_LONG).show()
+        if (footer != null) {
+            Snackbar.make(b.root, footer.asString(requireContext()), Snackbar.LENGTH_LONG).show()
             viewModel.acknowledgeFooterError()
         }
     }

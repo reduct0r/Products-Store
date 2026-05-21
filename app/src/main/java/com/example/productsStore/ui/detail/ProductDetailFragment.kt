@@ -14,6 +14,7 @@ import com.example.productsStore.AppGraph
 import com.example.productsStore.R
 import com.example.productsStore.databinding.FragmentProductDetailBinding
 import com.example.productsStore.ui.ARG_PRODUCT_ID
+import com.example.productsStore.ui.asString
 import kotlinx.coroutines.launch
 
 class ProductDetailFragment : Fragment() {
@@ -61,7 +62,7 @@ class ProductDetailFragment : Fragment() {
 
         when (state) {
             is ProductDetailState.Error -> {
-                b.errorText.text = state.message
+                b.errorText.text = state.message.asString(requireContext())
             }
             is ProductDetailState.Content -> {
                 val p = state.product

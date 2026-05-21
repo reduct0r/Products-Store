@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.example.productsStore.R
 import com.example.productsStore.domain.model.ProductDetail
+import com.example.productsStore.ui.UiText
 import com.example.productsStore.domain.usecase.GetProductDetailUseCase
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -14,7 +15,7 @@ import kotlinx.coroutines.launch
 sealed interface ProductDetailState {
     data object Loading : ProductDetailState
     data class Content(val product: ProductDetail) : ProductDetailState
-    data class Error(val message: String) : ProductDetailState
+    data class Error(val message: UiText) : ProductDetailState
 }
 
 class ProductDetailViewModel(
@@ -34,8 +35,8 @@ class ProductDetailViewModel(
             _state.value = ProductDetailState.Loading
             runCatching { getProductDetail(productId) }
                 .onSuccess { detail -> _state.value = ProductDetailState.Content(detail) }
-                .onFailure { e ->
-                    _state.value = ProductDetailState.Error(e.message ?: R.string.load_error.toString())
+                .onFailure {
+                    _state.value = ProductDetailState.Error(UiText.Resource(R.string.load_error))
                 }
         }
     }

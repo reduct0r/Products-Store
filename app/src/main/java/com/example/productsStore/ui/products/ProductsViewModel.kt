@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.example.productsStore.R
 import com.example.productsStore.domain.usecase.GetProductsPageUseCase
+import com.example.productsStore.ui.UiText
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -17,8 +18,8 @@ data class ProductsListState(
     val loadedCount: Int = 0,
     val isLoading: Boolean = false,
     val isLoadingMore: Boolean = false,
-    val error: String? = null,
-    val footerError: String? = null,
+    val error: UiText? = null,
+    val footerError: UiText? = null,
     val pageSize: Int,
 )
 
@@ -56,11 +57,11 @@ class ProductsViewModel(
                         )
                     }
                 }
-                .onFailure { e ->
+                .onFailure {
                     _state.update {
                         it.copy(
                             isLoading = false,
-                            error = e.message ?: R.string.load_error.toString(),
+                            error = UiText.Resource(R.string.load_error),
                         )
                     }
                 }
@@ -89,11 +90,11 @@ class ProductsViewModel(
                         )
                     }
                 }
-                .onFailure { e ->
+                .onFailure {
                     _state.update {
                         it.copy(
                             isLoadingMore = false,
-                            footerError = e.message ?: R.string.load_error.toString(),
+                            footerError = UiText.Resource(R.string.load_error),
                         )
                     }
                 }
