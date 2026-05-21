@@ -12,6 +12,7 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import com.bumptech.glide.Glide
 import com.example.productsStore.R
 import com.example.productsStore.databinding.FragmentProductDetailBinding
 import com.example.productsStore.di.AppGraph
@@ -58,6 +59,7 @@ class ProductDetailFragment : Fragment() {
     }
 
     override fun onDestroyView() {
+        _binding?.detailImage?.let { Glide.with(this).clear(it) }
         super.onDestroyView()
         _binding = null
     }
@@ -70,12 +72,14 @@ class ProductDetailFragment : Fragment() {
                     progress.isVisible = true
                     errorGroup.isVisible = false
                     scrollContent.isVisible = false
+                    Glide.with(detailImage).clear(detailImage)
                 }
                 ProductDetailState.Error -> {
                     progress.isVisible = false
                     errorGroup.isVisible = true
                     scrollContent.isVisible = false
                     errorText.text = getString(R.string.load_error)
+                    Glide.with(detailImage).clear(detailImage)
                 }
                 is ProductDetailState.Content -> {
                     progress.isVisible = false
@@ -83,6 +87,7 @@ class ProductDetailFragment : Fragment() {
                     scrollContent.isVisible = true
                     staleBanner.isVisible = state.isDataStale
                     val p = state.product
+                    bindImage(p.imageUrl)
                     detailTitle.text = p.title
                     detailDescription.text = p.description
                     detailRating.text = getString(R.string.detail_rating_format, p.rating)
@@ -93,5 +98,21 @@ class ProductDetailFragment : Fragment() {
                 }
             }
         }
+    }
+
+    private fun bindImage(imageUrl: String) {
+        val imageView = binding.detailImage
+        if (imageUrl.isBlank()) {
+            imageView.isVisible = false
+            Glide.with(imageView).clear(imageView)
+            return
+        }
+        imageView.isVisible = true
+        Glide.with(imageView)
+            .load(imageUrl)
+            .centerCrop()
+            .placeholder(R.drawable.outline_book_24)
+            .error(R.drawable.outline_book_24)
+            .into(imageView)
     }
 }
