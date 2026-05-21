@@ -17,4 +17,10 @@
     <string name="detail_data_stale">Данные устарели</string>
     <string name="detail_image_content_description">Изображение товара</string>
     <string name="product_brand_empty">—</string>
+    <string name="add_to_cart">В корзину</string>
+    <string name="cart_title">Корзина</string>
+    <string name="clear_cart">Очистить корзину</string>
+    <string name="cart_empty">Корзина пуста</string>
+    <string name="cart_quantity_format">×%d</string>
+    <string name="added_to_cart">Товар добавлен в корзину</string>
 </resources>
