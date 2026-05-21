@@ -1,0 +1,13 @@
+package com.example.productsStore.data.local.entity
+
+import androidx.room.Entity
+import androidx.room.PrimaryKey
+
+@Entity(tableName = "cart_items")
+class CartItemEntity(
+    @PrimaryKey val productId: Int,
+    val title: String,
+    val price: Double,
+    val imageUrl: String,
+    val quantity: Int,
+)
