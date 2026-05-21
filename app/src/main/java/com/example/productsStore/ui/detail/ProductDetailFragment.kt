@@ -8,6 +8,8 @@ import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.example.productsStore.AppGraph
@@ -26,7 +28,14 @@ class ProductDetailFragment : Fragment() {
         get() = requireArguments().getInt(ARG_PRODUCT_ID)
 
     private val viewModel: ProductDetailViewModel by viewModels {
-        ProductDetailViewModel.Factory(AppGraph.getProductDetailUseCase, productId)
+        viewModelFactory {
+            initializer {
+                ProductDetailViewModel(
+                    getProductDetail = AppGraph.getProductDetailUseCase,
+                    productId = productId,
+                )
+            }
+        }
     }
 
     override fun onCreateView(

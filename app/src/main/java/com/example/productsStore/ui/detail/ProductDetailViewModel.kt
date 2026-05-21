@@ -1,7 +1,6 @@
 package com.example.productsStore.ui.detail
 
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.example.productsStore.R
 import com.example.productsStore.domain.model.ProductDetail
@@ -38,17 +37,6 @@ class ProductDetailViewModel(
                 .onFailure {
                     _state.value = ProductDetailState.Error(UiText.Resource(R.string.load_error))
                 }
-        }
-    }
-
-    class Factory(
-        private val getProductDetail: GetProductDetailUseCase,
-        private val productId: Int,
-    ) : ViewModelProvider.Factory {
-        @Suppress("UNCHECKED_CAST")
-        override fun <T : ViewModel> create(modelClass: Class<T>): T {
-            require(modelClass.isAssignableFrom(ProductDetailViewModel::class.java))
-            return ProductDetailViewModel(getProductDetail, productId) as T
         }
     }
 }

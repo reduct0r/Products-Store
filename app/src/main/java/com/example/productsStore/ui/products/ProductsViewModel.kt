@@ -1,7 +1,6 @@
 package com.example.productsStore.ui.products
 
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.example.productsStore.R
 import com.example.productsStore.domain.usecase.GetProductsPageUseCase
@@ -108,17 +107,6 @@ class ProductsViewModel(
     fun retry() {
         if (!_state.value.isLoading && _state.value.items.isEmpty()) {
             loadFirstPage()
-        }
-    }
-
-    class Factory(
-        private val getProductsPage: GetProductsPageUseCase,
-        private val pageSize: Int,
-    ) : ViewModelProvider.Factory {
-        @Suppress("UNCHECKED_CAST")
-        override fun <T : ViewModel> create(modelClass: Class<T>): T {
-            require(modelClass.isAssignableFrom(ProductsViewModel::class.java))
-            return ProductsViewModel(getProductsPage, pageSize) as T
         }
     }
 }

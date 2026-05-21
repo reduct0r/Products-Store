@@ -9,6 +9,8 @@ import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
@@ -30,7 +32,14 @@ class ProductsListFragment : Fragment() {
     private val pageSize by lazy { PageSizeHelper.initialPageSize(resources.displayMetrics) }
 
     private val viewModel: ProductsViewModel by viewModels {
-        ProductsViewModel.Factory(AppGraph.getProductsPageUseCase, pageSize)
+        viewModelFactory {
+            initializer {
+                ProductsViewModel(
+                    getProductsPage = AppGraph.getProductsPageUseCase,
+                    pageSize = pageSize,
+                )
+            }
+        }
     }
 
     private val adapter = ProductListAdapter { id ->
