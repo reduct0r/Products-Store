@@ -16,7 +16,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.example.productsStore.AppGraph
+import com.example.productsStore.di.AppGraph
 import com.example.productsStore.R
 import com.example.productsStore.databinding.FragmentProductsListBinding
 import com.example.productsStore.ui.ARG_PRODUCT_ID
@@ -28,6 +28,8 @@ class ProductsListFragment : Fragment() {
 
     private var _binding: FragmentProductsListBinding? = null
     private val binding get() = _binding!!
+
+    private var footerErrorConsumed = false
 
     private val pageSize by lazy { PageSizeHelper.initialPageSize(resources.displayMetrics) }
 
@@ -88,8 +90,11 @@ class ProductsListFragment : Fragment() {
             recycler.isVisible = state.error == null || state.items.isNotEmpty()
             adapter.submitList(state.items)
 
-            if (state.showFooterError) {
+            if (!state.showFooterError) {
+                footerErrorConsumed = false
+            } else if (!footerErrorConsumed) {
                 Snackbar.make(root, getString(R.string.load_error), Snackbar.LENGTH_LONG).show()
+                footerErrorConsumed = true
                 viewModel.acknowledgeFooterError()
             }
         }

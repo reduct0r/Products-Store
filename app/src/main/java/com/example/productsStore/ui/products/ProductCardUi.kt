@@ -6,12 +6,12 @@ data class ProductCardUi(
     val id: Int,
     val title: String,
     val price: Double,
-    val brand: String,
+    val brand: String?,
 )
 
 fun ProductSummary.toCardUi(): ProductCardUi = ProductCardUi(
     id = id,
     title = title,
     price = price,
-    brand = brand?.takeIf { it.isNotBlank() } ?: "—",
+    brand = brand?.takeIf { it.isNotBlank() },
 )

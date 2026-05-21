@@ -12,11 +12,10 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import com.example.productsStore.AppGraph
 import com.example.productsStore.R
 import com.example.productsStore.databinding.FragmentProductDetailBinding
+import com.example.productsStore.di.AppGraph
 import com.example.productsStore.ui.ARG_PRODUCT_ID
-import com.example.productsStore.ui.asString
 import kotlinx.coroutines.launch
 
 class ProductDetailFragment : Fragment() {
@@ -72,11 +71,11 @@ class ProductDetailFragment : Fragment() {
                     errorGroup.isVisible = false
                     scrollContent.isVisible = false
                 }
-                is ProductDetailState.Error -> {
+                ProductDetailState.Error -> {
                     progress.isVisible = false
                     errorGroup.isVisible = true
                     scrollContent.isVisible = false
-                    errorText.text = state.message.asString(requireContext())
+                    errorText.text = getString(R.string.load_error)
                 }
                 is ProductDetailState.Content -> {
                     progress.isVisible = false
