@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.productsStore.R
 import com.example.productsStore.ui.UiText
 import com.example.productsStore.domain.usecase.GetProductDetailUseCase
+import com.example.productsStore.util.runSuspendCatching
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -25,7 +26,7 @@ class ProductDetailViewModel(
     fun load() {
         viewModelScope.launch {
             _state.value = ProductDetailState.Loading
-            runCatching { getProductDetail(productId) }
+            runSuspendCatching { getProductDetail(productId) }
                 .onSuccess { detail -> _state.value = ProductDetailState.Content(detail) }
                 .onFailure {
                     _state.value = ProductDetailState.Error(UiText.Resource(R.string.load_error))

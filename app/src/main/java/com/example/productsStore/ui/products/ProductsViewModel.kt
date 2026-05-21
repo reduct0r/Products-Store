@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.productsStore.R
 import com.example.productsStore.domain.usecase.GetProductsPageUseCase
 import com.example.productsStore.ui.UiText
+import com.example.productsStore.util.runSuspendCatching
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -44,7 +45,7 @@ class ProductsViewModel(
                     isLoadingMore = false,
                 )
             }
-            runCatching { getProductsPage(skip = 0, limit = pageSize) }
+            runSuspendCatching { getProductsPage(skip = 0, limit = pageSize) }
                 .onSuccess { page ->
                     _state.update {
                         it.copy(
@@ -76,7 +77,7 @@ class ProductsViewModel(
         viewModelScope.launch {
             _state.update { it.copy(isLoadingMore = true, showFooterError = false) }
             val skip = snapshot.loadedCount
-            runCatching { getProductsPage(skip = skip, limit = pageSize) }
+            runSuspendCatching { getProductsPage(skip = skip, limit = pageSize) }
                 .onSuccess { page ->
                     _state.update { cur ->
                         val appended = page.items.map { summary -> summary.toCardUi() }
