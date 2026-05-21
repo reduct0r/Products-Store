@@ -1,4 +1,4 @@
-package com.example.productsStore.data
+package com.example.productsStore.di
 
 import com.example.productsStore.data.remote.ProductsApiService
 import okhttp3.OkHttpClient

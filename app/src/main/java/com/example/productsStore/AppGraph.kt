@@ -1,6 +1,6 @@
 package com.example.productsStore
 
-import com.example.productsStore.data.NetworkModule
+import com.example.productsStore.di.NetworkModule
 import com.example.productsStore.data.repository.ProductsRepositoryImpl
 import com.example.productsStore.domain.repository.ProductsRepository
 import com.example.productsStore.domain.usecase.GetProductDetailUseCase
