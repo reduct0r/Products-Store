@@ -64,7 +64,7 @@ class ProductDetailFragment : Fragment() {
     }
 
     private fun render(state: ProductDetailState) {
-        if (_binding == null) return
+        _binding ?: return
         with(binding) {
             when (state) {
                 ProductDetailState.Loading -> {

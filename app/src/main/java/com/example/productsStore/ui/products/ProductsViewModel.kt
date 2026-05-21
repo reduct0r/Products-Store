@@ -18,7 +18,7 @@ data class ProductsListState(
     val isLoading: Boolean = false,
     val isLoadingMore: Boolean = false,
     val error: UiText? = null,
-    val footerError: UiText? = null,
+    val showFooterError: Boolean = false,
     val pageSize: Int,
 )
 
@@ -40,7 +40,7 @@ class ProductsViewModel(
                 it.copy(
                     isLoading = true,
                     error = null,
-                    footerError = null,
+                    showFooterError = false,
                     isLoadingMore = false,
                 )
             }
@@ -74,7 +74,7 @@ class ProductsViewModel(
         if (snapshot.items.isEmpty()) return
 
         viewModelScope.launch {
-            _state.update { it.copy(isLoadingMore = true, footerError = null) }
+            _state.update { it.copy(isLoadingMore = true, showFooterError = false) }
             val skip = snapshot.loadedCount
             runCatching { getProductsPage(skip = skip, limit = pageSize) }
                 .onSuccess { page ->
@@ -85,7 +85,7 @@ class ProductsViewModel(
                             items = merged,
                             loadedCount = cur.loadedCount + page.items.size,
                             isLoadingMore = false,
-                            footerError = null,
+                            showFooterError = false,
                         )
                     }
                 }
@@ -93,7 +93,7 @@ class ProductsViewModel(
                     _state.update {
                         it.copy(
                             isLoadingMore = false,
-                            footerError = UiText.Resource(R.string.load_error),
+                            showFooterError = true,
                         )
                     }
                 }
@@ -101,7 +101,7 @@ class ProductsViewModel(
     }
 
     fun acknowledgeFooterError() {
-        _state.update { it.copy(footerError = null) }
+        _state.update { it.copy(showFooterError = false) }
     }
 
     fun retry() {

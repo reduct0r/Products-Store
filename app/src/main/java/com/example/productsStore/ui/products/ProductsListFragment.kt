@@ -79,18 +79,19 @@ class ProductsListFragment : Fragment() {
     }
 
     private fun render(state: ProductsListState) {
-        val b = _binding ?: return
-        b.progress.isVisible = state.isLoading
-        b.loadingMore.isVisible = state.isLoadingMore
-        b.errorGroup.isVisible = state.error != null && !state.isLoading
-        b.errorText.text = state.error?.asString(requireContext()).orEmpty()
-        b.recycler.isVisible = state.error == null || state.items.isNotEmpty()
-        adapter.submitList(state.items)
+        _binding ?: return
+        with(binding) {
+            progress.isVisible = state.isLoading
+            loadingMore.isVisible = state.isLoadingMore
+            errorGroup.isVisible = state.error != null && !state.isLoading
+            errorText.text = state.error?.asString(requireContext()).orEmpty()
+            recycler.isVisible = state.error == null || state.items.isNotEmpty()
+            adapter.submitList(state.items)
 
-        val footer = state.footerError
-        if (footer != null) {
-            Snackbar.make(b.root, footer.asString(requireContext()), Snackbar.LENGTH_LONG).show()
-            viewModel.acknowledgeFooterError()
+            if (state.showFooterError) {
+                Snackbar.make(root, getString(R.string.load_error), Snackbar.LENGTH_LONG).show()
+                viewModel.acknowledgeFooterError()
+            }
         }
     }
 
