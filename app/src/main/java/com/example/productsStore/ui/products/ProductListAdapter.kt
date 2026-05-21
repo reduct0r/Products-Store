@@ -36,6 +36,7 @@ class ProductListAdapter(
                     item.price,
                 )
                 productBrand.text = item.brand
+                    ?: root.context.getString(R.string.product_brand_empty)
                 root.setOnClickListener { onItemClick(item.id) }
             }
         }
