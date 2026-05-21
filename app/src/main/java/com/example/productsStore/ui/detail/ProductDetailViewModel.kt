@@ -3,19 +3,12 @@ package com.example.productsStore.ui.detail
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.productsStore.R
-import com.example.productsStore.domain.model.ProductDetail
 import com.example.productsStore.ui.UiText
 import com.example.productsStore.domain.usecase.GetProductDetailUseCase
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-
-sealed interface ProductDetailState {
-    data object Loading : ProductDetailState
-    data class Content(val product: ProductDetail) : ProductDetailState
-    data class Error(val message: UiText) : ProductDetailState
-}
 
 class ProductDetailViewModel(
     private val getProductDetail: GetProductDetailUseCase,

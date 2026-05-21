@@ -10,32 +10,34 @@ import com.example.productsStore.databinding.ItemProductBinding
 
 class ProductListAdapter(
     private val onItemClick: (Int) -> Unit,
-) : ListAdapter<ProductCardUi, ProductListAdapter.VH>(Diff) {
+) : ListAdapter<ProductCardUi, ProductListAdapter.ViewHolder>(Diff) {
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH {
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val inflater = LayoutInflater.from(parent.context)
         val binding = ItemProductBinding.inflate(inflater, parent, false)
-        return VH(binding, onItemClick)
+        return ViewHolder(binding, onItemClick)
     }
 
-    override fun onBindViewHolder(holder: VH, position: Int) {
+    override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         holder.bind(getItem(position))
     }
 
-    class VH(
+    class ViewHolder(
         private val binding: ItemProductBinding,
         private val onItemClick: (Int) -> Unit,
     ) : RecyclerView.ViewHolder(binding.root) {
 
         fun bind(item: ProductCardUi) {
-            binding.productId.text = item.id.toString()
-            binding.productTitle.text = item.title
-            binding.productPrice.text = binding.root.context.getString(
-                R.string.product_price_format,
-                item.price,
-            )
-            binding.productBrand.text = item.brand
-            binding.root.setOnClickListener { onItemClick(item.id) }
+            with(binding) {
+                productId.text = item.id.toString()
+                productTitle.text = item.title
+                productPrice.text = root.context.getString(
+                    R.string.product_price_format,
+                    item.price,
+                )
+                productBrand.text = item.brand
+                root.setOnClickListener { onItemClick(item.id) }
+            }
         }
     }
 
