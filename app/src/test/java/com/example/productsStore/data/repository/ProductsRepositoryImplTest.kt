@@ -98,13 +98,9 @@ class ProductsRepositoryImplTest {
         coEvery { productDetailDao.getById(TestFixtures.PRODUCT_ID) } returns null
         coEvery { api.getProduct(TestFixtures.PRODUCT_ID) } throws IOException("offline")
 
-        try {
-            repository.getProductById(TestFixtures.PRODUCT_ID)
-            error("Expected NetworkProductDetailException")
-        } catch (e: NetworkProductDetailException) {
-            // expected
-        }
+        val error = runCatching { repository.getProductById(TestFixtures.PRODUCT_ID) }.exceptionOrNull()
 
+        assertTrue(error is NetworkProductDetailException)
         coVerify(exactly = 0) { productDetailDao.upsert(any()) }
     }
 

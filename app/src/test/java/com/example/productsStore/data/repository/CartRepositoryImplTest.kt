@@ -51,6 +51,7 @@ class CartRepositoryImplTest {
 
         assertEquals(3, entitySlot.captured.quantity)
         assertEquals(existing.productId, entitySlot.captured.productId)
+        coVerify(exactly = 1) { cartDao.getByProductId(product.id) }
         coVerify(exactly = 1) { cartDao.upsert(any()) }
     }
 
