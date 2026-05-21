@@ -15,6 +15,9 @@ object DatabaseModule {
                 context.applicationContext,
                 AppDatabase::class.java,
                 "products_store.db",
-            ).build().also { database = it }
+            )
+                .fallbackToDestructiveMigration()
+                .build()
+                .also { database = it }
         }
 }

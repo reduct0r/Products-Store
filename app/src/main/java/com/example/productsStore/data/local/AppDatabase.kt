@@ -7,7 +7,7 @@ import com.example.productsStore.data.local.entity.ProductDetailEntity
 
 @Database(
     entities = [ProductDetailEntity::class],
-    version = 1,
+    version = 2,
     exportSchema = false,
 )
 abstract class AppDatabase : RoomDatabase() {
