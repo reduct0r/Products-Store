@@ -12,6 +12,7 @@ fun ProductDetailEntity.toDomain(): ProductDetail = ProductDetail(
     weight = weight,
     availabilityStatus = availabilityStatus,
     warrantyInformation = warrantyInformation,
+    imageUrl = imageUrl,
 )
 
 fun ProductDetail.toEntity(cachedAt: Long): ProductDetailEntity = ProductDetailEntity(
@@ -23,5 +24,6 @@ fun ProductDetail.toEntity(cachedAt: Long): ProductDetailEntity = ProductDetailE
     weight = weight,
     availabilityStatus = availabilityStatus,
     warrantyInformation = warrantyInformation,
+    imageUrl = imageUrl,
     cachedAt = cachedAt,
 )
