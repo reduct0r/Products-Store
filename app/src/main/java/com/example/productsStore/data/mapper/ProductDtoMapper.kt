@@ -21,4 +21,6 @@ fun ProductDetailDto.toDomain(): ProductDetail = ProductDetail(
     weight = weight,
     availabilityStatus = availabilityStatus,
     warrantyInformation = warrantyInformation,
+    imageUrl = thumbnail?.takeIf { it.isNotBlank() }
+        ?: images?.firstOrNull().orEmpty(),
 )

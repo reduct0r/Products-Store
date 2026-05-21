@@ -26,4 +26,6 @@ class ProductDetailDto(
     val weight: Int,
     val availabilityStatus: String,
     val warrantyInformation: String,
+    val thumbnail: String?,
+    val images: List<String>?,
 )
