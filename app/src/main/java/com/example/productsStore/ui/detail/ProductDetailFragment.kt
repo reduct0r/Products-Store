@@ -81,6 +81,7 @@ class ProductDetailFragment : Fragment() {
                     progress.isVisible = false
                     errorGroup.isVisible = false
                     scrollContent.isVisible = true
+                    staleBanner.isVisible = state.isDataStale
                     val p = state.product
                     detailTitle.text = p.title
                     detailDescription.text = p.description

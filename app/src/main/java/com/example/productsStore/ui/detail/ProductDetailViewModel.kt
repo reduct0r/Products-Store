@@ -26,7 +26,14 @@ class ProductDetailViewModel(
         viewModelScope.launch {
             _state.update { ProductDetailState.Loading }
             runSuspendCatching { getProductDetail(productId) }
-                .onSuccess { detail -> _state.update { ProductDetailState.Content(detail) } }
+                .onSuccess { result ->
+                    _state.update {
+                        ProductDetailState.Content(
+                            product = result.product,
+                            isDataStale = result.isStale,
+                        )
+                    }
+                }
                 .onFailure { _state.update { ProductDetailState.Error } }
         }
     }
