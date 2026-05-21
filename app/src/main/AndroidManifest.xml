@@ -5,6 +5,7 @@
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application
+        android:name=".ProductsStoreApplication"
         android:allowBackup="true"
         android:icon="@drawable/outline_book_24"
         android:label="@string/app_name"

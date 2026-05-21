@@ -14,5 +14,6 @@
     <string name="detail_label_warranty">Гарантия</string>
     <string name="retry">Повторить</string>
     <string name="load_error">Ошибка загрузки</string>
+    <string name="detail_data_stale">Данные устарели</string>
     <string name="product_brand_empty">—</string>
 </resources>

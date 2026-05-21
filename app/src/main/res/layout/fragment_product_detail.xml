@@ -19,6 +19,18 @@
             android:padding="16dp">
 
             <TextView
+                android:id="@+id/staleBanner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:background="?attr/colorErrorContainer"
+                android:padding="12dp"
+                android:text="@string/detail_data_stale"
+                android:textAppearance="?attr/textAppearanceBodyMedium"
+                android:textColor="?attr/colorOnErrorContainer"
+                android:visibility="gone" />
+
+            <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/detail_label_title"
