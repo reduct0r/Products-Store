@@ -14,6 +14,10 @@
         <action
             android:id="@+id/action_productsListFragment_to_productDetailFragment"
             app:destination="@id/productDetailFragment" />
+
+        <action
+            android:id="@+id/action_productsListFragment_to_cartFragment"
+            app:destination="@id/cartFragment" />
     </fragment>
 
     <fragment
@@ -25,5 +29,20 @@
         <argument
             android:name="productId"
             app:argType="integer" />
+
+        <action
+            android:id="@+id/action_productDetailFragment_to_cartFragment"
+            app:destination="@id/cartFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/cartFragment"
+        android:name="com.example.productsStore.ui.cart.CartFragment"
+        android:label="@string/cart_title"
+        tools:layout="@layout/fragment_cart">
+
+        <action
+            android:id="@+id/action_cartFragment_to_productDetailFragment"
+            app:destination="@id/productDetailFragment" />
     </fragment>
 </navigation>

@@ -17,6 +17,7 @@ import com.example.productsStore.R
 import com.example.productsStore.databinding.FragmentProductDetailBinding
 import com.example.productsStore.di.AppGraph
 import com.example.productsStore.ui.ARG_PRODUCT_ID
+import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.launch
 
 class ProductDetailFragment : Fragment() {
@@ -32,6 +33,7 @@ class ProductDetailFragment : Fragment() {
             initializer {
                 ProductDetailViewModel(
                     getProductDetail = AppGraph.getProductDetailUseCase,
+                    addToCart = AppGraph.addToCartUseCase,
                     productId = productId,
                 )
             }
@@ -50,10 +52,19 @@ class ProductDetailFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         binding.retryButton.setOnClickListener { viewModel.load() }
+        binding.addToCartButton.setOnClickListener { viewModel.addToCart() }
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.state.collect { render(it) }
+            }
+        }
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.addedToCartEvents.collect {
+                    Snackbar.make(binding.root, getString(R.string.added_to_cart), Snackbar.LENGTH_SHORT).show()
+                }
             }
         }
     }
@@ -72,12 +83,14 @@ class ProductDetailFragment : Fragment() {
                     progress.isVisible = true
                     errorGroup.isVisible = false
                     scrollContent.isVisible = false
+                    addToCartButton.isVisible = false
                     Glide.with(detailImage).clear(detailImage)
                 }
                 ProductDetailState.Error -> {
                     progress.isVisible = false
                     errorGroup.isVisible = true
                     scrollContent.isVisible = false
+                    addToCartButton.isVisible = false
                     errorText.text = getString(R.string.load_error)
                     Glide.with(detailImage).clear(detailImage)
                 }
@@ -85,6 +98,7 @@ class ProductDetailFragment : Fragment() {
                     progress.isVisible = false
                     errorGroup.isVisible = false
                     scrollContent.isVisible = true
+                    addToCartButton.isVisible = true
                     staleBanner.isVisible = state.isDataStale
                     val p = state.product
                     bindImage(p.imageUrl)
