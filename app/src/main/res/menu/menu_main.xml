@@ -6,6 +6,5 @@
         android:id="@+id/action_cart"
         android:icon="@drawable/outline_shopping_cart_24"
         android:title="@string/cart_title"
-        app:iconTint="?attr/colorOnPrimary"
         app:showAsAction="ifRoom" />
 </menu>
