@@ -6,10 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.viewmodel.initializer
-import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.bumptech.glide.Glide
@@ -19,6 +16,7 @@ import com.example.productsStore.di.AppGraph
 import com.example.productsStore.ui.ARG_PRODUCT_ID
 import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.launch
+import ru.tinkoff.kotea.android.storeViaViewModel
 
 class ProductDetailFragment : Fragment() {
 
@@ -28,16 +26,12 @@ class ProductDetailFragment : Fragment() {
     private val productId: Int
         get() = requireArguments().getInt(ARG_PRODUCT_ID)
 
-    private val viewModel: ProductDetailViewModel by viewModels {
-        viewModelFactory {
-            initializer {
-                ProductDetailViewModel(
-                    getProductDetail = AppGraph.getProductDetailUseCase,
-                    addToCart = AppGraph.addToCartUseCase,
-                    productId = productId,
-                )
-            }
-        }
+    private val store by storeViaViewModel {
+        createProductDetailStore(
+            getProductDetail = AppGraph.getProductDetailUseCase,
+            addToCart = AppGraph.addToCartUseCase,
+            productId = productId,
+        )
     }
 
     override fun onCreateView(
@@ -52,20 +46,23 @@ class ProductDetailFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         with(binding) {
-            retryButton.setOnClickListener { viewModel.load() }
-            addToCartButton.setOnClickListener { viewModel.addToCart() }
+            retryButton.setOnClickListener { store.dispatch(ProductDetailIntent.Retry) }
+            addToCartButton.setOnClickListener { store.dispatch(ProductDetailIntent.AddToCart) }
         }
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                viewModel.state.collect { render(it) }
+                store.state.collect { render(it) }
             }
         }
 
         viewLifecycleOwner.lifecycleScope.launch {
-            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                viewModel.addedToCartEvents.collect {
-                    Snackbar.make(binding.root, getString(R.string.added_to_cart), Snackbar.LENGTH_SHORT).show()
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                store.news.collect { effect ->
+                    if (effect is ProductDetailEffect.AddedToCart) {
+                        Snackbar.make(binding.root, getString(R.string.added_to_cart), Snackbar.LENGTH_SHORT)
+                            .show()
+                    }
                 }
             }
         }
