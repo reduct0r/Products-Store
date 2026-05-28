@@ -7,22 +7,20 @@ import android.view.ViewGroup
 import androidx.core.os.bundleOf
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.viewmodel.initializer
-import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.example.productsStore.di.AppGraph
 import com.example.productsStore.R
 import com.example.productsStore.databinding.FragmentProductsListBinding
+import com.example.productsStore.di.AppGraph
 import com.example.productsStore.ui.ARG_PRODUCT_ID
 import com.example.productsStore.ui.asString
 import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.launch
+import ru.tinkoff.kotea.android.storeViaViewModel
 
 class ProductsListFragment : Fragment() {
 
@@ -33,15 +31,11 @@ class ProductsListFragment : Fragment() {
 
     private val pageSize by lazy { PageSizeHelper.initialPageSize(resources.displayMetrics) }
 
-    private val viewModel: ProductsViewModel by viewModels {
-        viewModelFactory {
-            initializer {
-                ProductsViewModel(
-                    getProductsPage = AppGraph.getProductsPageUseCase,
-                    pageSize = pageSize,
-                )
-            }
-        }
+    private val store by storeViaViewModel {
+        createProductsStore(
+            getProductsPage = AppGraph.getProductsPageUseCase,
+            pageSize = pageSize,
+        )
     }
 
     private val adapter = ProductListAdapter { id ->
@@ -65,13 +59,15 @@ class ProductsListFragment : Fragment() {
         with(binding) {
             recycler.layoutManager = LinearLayoutManager(requireContext())
             recycler.adapter = adapter
-            recycler.addOnScrollListener(PaginationScrollListener(pageSize) { viewModel.loadMore() })
-            retryButton.setOnClickListener { viewModel.retry() }
+            recycler.addOnScrollListener(
+                PaginationScrollListener(pageSize) { store.dispatch(ProductsIntent.LoadMore) },
+            )
+            retryButton.setOnClickListener { store.dispatch(ProductsIntent.Retry) }
         }
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                viewModel.state.collect { render(it) }
+                store.state.collect { render(it) }
             }
         }
     }
@@ -96,7 +92,7 @@ class ProductsListFragment : Fragment() {
             } else if (!footerErrorConsumed) {
                 Snackbar.make(root, getString(R.string.load_error), Snackbar.LENGTH_LONG).show()
                 footerErrorConsumed = true
-                viewModel.acknowledgeFooterError()
+                store.dispatch(ProductsIntent.AcknowledgeFooterError)
             }
         }
     }
@@ -119,5 +115,4 @@ class ProductsListFragment : Fragment() {
             }
         }
     }
-
 }
