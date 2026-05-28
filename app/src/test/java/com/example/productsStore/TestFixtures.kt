@@ -59,6 +59,7 @@ object TestFixtures {
         id: Int = PRODUCT_ID,
         cachedAt: Long = freshCachedAt(),
         title: String = "Cached product",
+        imageUrl: String = "https://cdn.example/cached.webp",
     ) = ProductDetailEntity(
         id = id,
         title = title,
@@ -68,7 +69,7 @@ object TestFixtures {
         weight = 50,
         availabilityStatus = "Low Stock",
         warrantyInformation = "30 days",
-        imageUrl = "https://cdn.example/cached.webp",
+        imageUrl = imageUrl,
         cachedAt = cachedAt,
     )
 
