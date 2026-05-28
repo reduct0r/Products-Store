@@ -61,6 +61,8 @@ dependencies {
     implementation(libs.androidx.room.ktx)
     ksp(libs.androidx.room.compiler)
     implementation(libs.glide)
+    implementation(libs.kotea.core)
+    implementation(libs.kotea.android)
 
     testImplementation(libs.junit)
     testImplementation(libs.mockk)
