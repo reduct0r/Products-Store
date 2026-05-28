@@ -17,6 +17,7 @@ import com.example.productsStore.ui.ARG_PRODUCT_ID
 import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.launch
 import ru.tinkoff.kotea.android.storeViaViewModel
+import ru.tinkoff.kotea.core.Store
 
 class ProductDetailFragment : Fragment() {
 
@@ -26,8 +27,10 @@ class ProductDetailFragment : Fragment() {
     private val productId: Int
         get() = requireArguments().getInt(ARG_PRODUCT_ID)
 
+    internal var storeFactory: (() -> Store<ProductDetailState, ProductDetailEvent, ProductDetailEffect>)? = null
+
     private val store by storeViaViewModel {
-        createProductDetailStore(
+        storeFactory?.invoke() ?: createProductDetailStore(
             getProductDetail = AppGraph.getProductDetailUseCase,
             addToCart = AppGraph.addToCartUseCase,
             productId = productId,
