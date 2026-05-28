@@ -18,24 +18,24 @@ import com.example.productsStore.di.AppGraph
 import com.example.productsStore.ui.ARG_PRODUCT_ID
 import kotlinx.coroutines.launch
 import ru.tinkoff.kotea.android.storeViaViewModel
+import ru.tinkoff.kotea.core.Store
 
 class CartFragment : Fragment() {
 
     private var _binding: FragmentCartBinding? = null
     private val binding get() = _binding!!
 
+    internal var storeFactory: (() -> Store<CartState, CartEvent, CartEffect>)? = null
+
     private val store by storeViaViewModel {
-        createCartStore(
+        storeFactory?.invoke() ?: createCartStore(
             observeCart = AppGraph.observeCartUseCase,
             clearCart = AppGraph.clearCartUseCase,
         )
     }
 
     private val adapter = CartListAdapter { productId ->
-        findNavController().navigate(
-            R.id.action_cartFragment_to_productDetailFragment,
-            bundleOf(ARG_PRODUCT_ID to productId),
-        )
+        store.dispatch(CartIntent.OpenProduct(productId))
     }
 
     override fun onCreateView(
@@ -58,6 +58,19 @@ class CartFragment : Fragment() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 store.state.collect { render(it) }
+            }
+        }
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                store.news.collect { effect ->
+                    if (effect is CartEffect.NavigateToProductDetail) {
+                        findNavController().navigate(
+                            R.id.action_cartFragment_to_productDetailFragment,
+                            bundleOf(ARG_PRODUCT_ID to effect.productId),
+                        )
+                    }
+                }
             }
         }
     }

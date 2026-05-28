@@ -39,10 +39,7 @@ class ProductsListFragment : Fragment() {
     }
 
     private val adapter = ProductListAdapter { id ->
-        findNavController().navigate(
-            R.id.action_productsListFragment_to_productDetailFragment,
-            bundleOf(ARG_PRODUCT_ID to id),
-        )
+        store.dispatch(ProductsIntent.OpenProduct(id))
     }
 
     override fun onCreateView(
@@ -68,6 +65,19 @@ class ProductsListFragment : Fragment() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 store.state.collect { render(it) }
+            }
+        }
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                store.news.collect { effect ->
+                    if (effect is ProductsEffect.NavigateToProductDetail) {
+                        findNavController().navigate(
+                            R.id.action_productsListFragment_to_productDetailFragment,
+                            bundleOf(ARG_PRODUCT_ID to effect.productId),
+                        )
+                    }
+                }
             }
         }
     }

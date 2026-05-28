@@ -15,6 +15,9 @@ class ProductsUpdate : DslUpdate<ProductsListState, ProductsEvent, ProductsComma
 
     private fun NextBuilder.handleIntent(intent: ProductsIntent) {
         when (intent) {
+            is ProductsIntent.OpenProduct -> {
+                news(ProductsEffect.NavigateToProductDetail(intent.productId))
+            }
             ProductsIntent.LoadMore -> {
                 if (state.isLoading || state.isLoadingMore) return
                 if (state.loadedCount >= state.totalOnServer) return

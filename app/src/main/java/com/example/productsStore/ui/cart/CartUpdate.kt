@@ -13,6 +13,9 @@ class CartUpdate : DslUpdate<CartState, CartEvent, CartCommand, CartEffect>() {
 
     private fun NextBuilder.handleIntent(intent: CartIntent) {
         when (intent) {
+            is CartIntent.OpenProduct -> {
+                news(CartEffect.NavigateToProductDetail(intent.productId))
+            }
             CartIntent.ClearCart -> commands(CartCommand.Clear)
         }
     }

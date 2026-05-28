@@ -5,13 +5,16 @@ import com.example.productsStore.ui.UiText
 
 /** Действия пользователя (Intent). */
 sealed interface ProductsIntent : ProductsEvent {
+    data class OpenProduct(val productId: Int) : ProductsIntent
     data object LoadMore : ProductsIntent
     data object Retry : ProductsIntent
     data object AcknowledgeFooterError : ProductsIntent
 }
 
 /** Одноразовые UI-события (Effect / News в KoTEA). */
-sealed interface ProductsEffect
+sealed interface ProductsEffect {
+    data class NavigateToProductDetail(val productId: Int) : ProductsEffect
+}
 
 /** Команды для побочных эффектов (загрузка данных). */
 sealed interface ProductsCommand {

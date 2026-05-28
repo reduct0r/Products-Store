@@ -4,11 +4,14 @@ import com.example.productsStore.domain.model.CartItem
 
 /** Действия пользователя (Intent). */
 sealed interface CartIntent : CartEvent {
+    data class OpenProduct(val productId: Int) : CartIntent
     data object ClearCart : CartIntent
 }
 
 /** Одноразовые UI-события (Effect / News в KoTEA). */
-sealed interface CartEffect
+sealed interface CartEffect {
+    data class NavigateToProductDetail(val productId: Int) : CartEffect
+}
 
 /** Команды для побочных эффектов. */
 sealed interface CartCommand {
