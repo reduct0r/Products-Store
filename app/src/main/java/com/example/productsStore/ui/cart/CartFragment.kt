@@ -7,10 +7,7 @@ import android.view.ViewGroup
 import androidx.core.os.bundleOf
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.viewmodel.initializer
-import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
@@ -20,21 +17,18 @@ import com.example.productsStore.databinding.FragmentCartBinding
 import com.example.productsStore.di.AppGraph
 import com.example.productsStore.ui.ARG_PRODUCT_ID
 import kotlinx.coroutines.launch
+import ru.tinkoff.kotea.android.storeViaViewModel
 
 class CartFragment : Fragment() {
 
     private var _binding: FragmentCartBinding? = null
     private val binding get() = _binding!!
 
-    private val viewModel: CartViewModel by viewModels {
-        viewModelFactory {
-            initializer {
-                CartViewModel(
-                    observeCart = AppGraph.observeCartUseCase,
-                    clearCart = AppGraph.clearCartUseCase,
-                )
-            }
-        }
+    private val store by storeViaViewModel {
+        createCartStore(
+            observeCart = AppGraph.observeCartUseCase,
+            clearCart = AppGraph.clearCartUseCase,
+        )
     }
 
     private val adapter = CartListAdapter { productId ->
@@ -58,12 +52,12 @@ class CartFragment : Fragment() {
         with(binding) {
             recycler.layoutManager = LinearLayoutManager(requireContext())
             recycler.adapter = adapter
-            clearCartButton.setOnClickListener { viewModel.clearCart() }
+            clearCartButton.setOnClickListener { store.dispatch(CartIntent.ClearCart) }
         }
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                viewModel.state.collect { render(it) }
+                store.state.collect { render(it) }
             }
         }
     }
