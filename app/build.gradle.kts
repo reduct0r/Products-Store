@@ -42,6 +42,12 @@ kotlin {
     jvmToolchain(11)
 }
 
+configurations.configureEach {
+    resolutionStrategy {
+        force("androidx.test:core:1.6.1")
+    }
+}
+
 dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
@@ -74,5 +80,6 @@ dependencies {
     androidTestImplementation(libs.androidx.test.junit)
     androidTestImplementation(libs.androidx.test.espresso.core)
     androidTestImplementation(libs.androidx.test.rules)
+    androidTestImplementation(libs.androidx.test.runner)
     androidTestImplementation(libs.kotlinx.coroutines.android)
 }
