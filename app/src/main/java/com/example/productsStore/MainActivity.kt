@@ -1,15 +1,19 @@
 package com.example.productsStore
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.os.bundleOf
 import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.AppBarConfiguration
 import androidx.navigation.ui.navigateUp
 import androidx.navigation.ui.setupActionBarWithNavController
 import com.example.productsStore.databinding.ActivityMainBinding
+import com.example.productsStore.reminder.CartReminderNotifier
+import com.example.productsStore.ui.ARG_PRODUCT_ID
 
 class MainActivity : AppCompatActivity() {
 
@@ -29,6 +33,28 @@ class MainActivity : AppCompatActivity() {
 
         appBarConfiguration = AppBarConfiguration(setOf(R.id.productsListFragment))
         setupActionBarWithNavController(navController, appBarConfiguration)
+        handleNotificationIntent(intent)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleNotificationIntent(intent)
+    }
+
+    private fun handleNotificationIntent(intent: Intent?) {
+        val productId = intent?.getIntExtra(CartReminderNotifier.EXTRA_PRODUCT_ID, -1) ?: return
+        if (productId < 0) return
+        intent.removeExtra(CartReminderNotifier.EXTRA_PRODUCT_ID)
+        binding.root.post {
+            if (navController.currentDestination?.id == R.id.productDetailFragment) {
+                navController.popBackStack()
+            }
+            navController.navigate(
+                R.id.productDetailFragment,
+                bundleOf(ARG_PRODUCT_ID to productId),
+            )
+        }
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {

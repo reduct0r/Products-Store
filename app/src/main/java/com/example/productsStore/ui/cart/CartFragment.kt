@@ -1,9 +1,14 @@
 package com.example.productsStore.ui.cart
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
 import androidx.core.os.bundleOf
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
@@ -31,7 +36,19 @@ class CartFragment : Fragment() {
         storeFactory?.invoke() ?: createCartStore(
             observeCart = AppGraph.observeCartUseCase,
             clearCart = AppGraph.clearCartUseCase,
+            reminderPreferences = AppGraph.cartReminderPreferences,
+            reminderScheduler = AppGraph.cartReminderScheduler,
         )
+    }
+
+    private val requestNotificationPermission = registerForActivityResult(
+        ActivityResultContracts.RequestPermission(),
+    ) { granted ->
+        if (granted) {
+            store.dispatch(CartIntent.ReminderChecked(true))
+        } else if (_binding != null) {
+            setReminderCheckedSilently(false)
+        }
     }
 
     private val adapter = CartListAdapter { productId ->
@@ -53,6 +70,7 @@ class CartFragment : Fragment() {
             recycler.layoutManager = LinearLayoutManager(requireContext())
             recycler.adapter = adapter
             clearCartButton.setOnClickListener { store.dispatch(CartIntent.ClearCart) }
+            bindReminderCheckBox()
         }
 
         viewLifecycleOwner.lifecycleScope.launch {
@@ -76,8 +94,26 @@ class CartFragment : Fragment() {
     }
 
     override fun onDestroyView() {
+        _binding?.reminderCheckBox?.setOnCheckedChangeListener(null)
         super.onDestroyView()
         _binding = null
+    }
+
+    private fun bindReminderCheckBox() {
+        binding.reminderCheckBox.setOnCheckedChangeListener { _, isChecked ->
+            if (isChecked && needsNotificationPermission() && !hasNotificationPermission()) {
+                setReminderCheckedSilently(false)
+                requestNotificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+                return@setOnCheckedChangeListener
+            }
+            store.dispatch(CartIntent.ReminderChecked(isChecked))
+        }
+    }
+
+    private fun setReminderCheckedSilently(checked: Boolean) {
+        binding.reminderCheckBox.setOnCheckedChangeListener(null)
+        binding.reminderCheckBox.isChecked = checked
+        bindReminderCheckBox()
     }
 
     private fun render(state: CartState) {
@@ -87,6 +123,19 @@ class CartFragment : Fragment() {
             emptyText.isVisible = state.isEmpty
             recycler.isVisible = !state.isEmpty
             clearCartButton.isVisible = state.showClearButton
+            if (reminderCheckBox.isChecked != state.reminderEnabled) {
+                setReminderCheckedSilently(state.reminderEnabled)
+            }
         }
     }
+
+    private fun needsNotificationPermission(): Boolean =
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+
+    private fun hasNotificationPermission(): Boolean =
+        !needsNotificationPermission() ||
+            ContextCompat.checkSelfPermission(
+                requireContext(),
+                Manifest.permission.POST_NOTIFICATIONS,
+            ) == PackageManager.PERMISSION_GRANTED
 }

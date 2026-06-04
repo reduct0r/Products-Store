@@ -13,6 +13,9 @@ interface CartDao {
     @Query("SELECT * FROM cart_items ORDER BY title COLLATE NOCASE ASC")
     fun observeAll(): Flow<List<CartItemEntity>>
 
+    @Query("SELECT * FROM cart_items ORDER BY title COLLATE NOCASE ASC")
+    suspend fun getAll(): List<CartItemEntity>
+
     @Query("SELECT * FROM cart_items WHERE productId = :productId LIMIT 1")
     suspend fun getByProductId(productId: Int): CartItemEntity?
 

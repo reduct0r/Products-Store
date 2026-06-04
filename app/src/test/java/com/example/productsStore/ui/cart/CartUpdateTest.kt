@@ -59,6 +59,24 @@ class CartUpdateTest {
     }
 
     @Test
+    fun `reminder checked updates state and schedules alarm`() {
+        val next = update.reduce(CartState(), CartIntent.ReminderChecked(enabled = true))
+
+        assertEquals(true, next.state!!.reminderEnabled)
+        assertEquals(listOf(CartCommand.SetReminderEnabled(true)), next.commands)
+    }
+
+    @Test
+    fun `reminder unchecked cancels alarm`() {
+        val enabled = CartState(reminderEnabled = true)
+
+        val next = update.reduce(enabled, CartIntent.ReminderChecked(enabled = false))
+
+        assertEquals(false, next.state!!.reminderEnabled)
+        assertEquals(listOf(CartCommand.SetReminderEnabled(false)), next.commands)
+    }
+
+    @Test
     fun `open product emits navigation effect`() {
         val next = update.reduce(CartState(), CartIntent.OpenProduct(TestFixtures.PRODUCT_ID))
 

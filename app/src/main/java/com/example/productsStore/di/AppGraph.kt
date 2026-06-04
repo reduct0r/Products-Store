@@ -7,9 +7,12 @@ import com.example.productsStore.domain.repository.CartRepository
 import com.example.productsStore.domain.repository.ProductsRepository
 import com.example.productsStore.domain.usecase.AddToCartUseCase
 import com.example.productsStore.domain.usecase.ClearCartUseCase
+import com.example.productsStore.domain.usecase.GetCartItemsUseCase
 import com.example.productsStore.domain.usecase.GetProductDetailUseCase
 import com.example.productsStore.domain.usecase.GetProductsPageUseCase
 import com.example.productsStore.domain.usecase.ObserveCartUseCase
+import com.example.productsStore.reminder.CartReminderPreferences
+import com.example.productsStore.reminder.CartReminderScheduler
 
 object AppGraph {
 
@@ -50,5 +53,17 @@ object AppGraph {
 
     val clearCartUseCase: ClearCartUseCase by lazy {
         ClearCartUseCase(cartRepository)
+    }
+
+    val getCartItemsUseCase: GetCartItemsUseCase by lazy {
+        GetCartItemsUseCase(cartRepository)
+    }
+
+    val cartReminderPreferences: CartReminderPreferences by lazy {
+        CartReminderPreferences(applicationContext)
+    }
+
+    val cartReminderScheduler: CartReminderScheduler by lazy {
+        CartReminderScheduler(applicationContext)
     }
 }

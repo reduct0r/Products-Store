@@ -16,6 +16,9 @@ class CartRepositoryImpl(
     override fun observeCart(): Flow<List<CartItem>> =
         cartDao.observeAll().map { entities -> entities.map { it.toDomain() } }
 
+    override suspend fun getCartItems(): List<CartItem> =
+        cartDao.getAll().map { it.toDomain() }
+
     override suspend fun addToCart(product: ProductDetail) {
         val existing = cartDao.getByProductId(product.id)
         if (existing != null) {

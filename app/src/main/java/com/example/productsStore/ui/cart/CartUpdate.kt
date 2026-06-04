@@ -17,6 +17,10 @@ class CartUpdate : DslUpdate<CartState, CartEvent, CartCommand, CartEffect>() {
                 news(CartEffect.NavigateToProductDetail(intent.productId))
             }
             CartIntent.ClearCart -> commands(CartCommand.Clear)
+            is CartIntent.ReminderChecked -> {
+                state { copy(reminderEnabled = intent.enabled) }
+                commands(CartCommand.SetReminderEnabled(intent.enabled))
+            }
         }
     }
 

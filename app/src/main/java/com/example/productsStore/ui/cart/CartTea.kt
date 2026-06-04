@@ -6,6 +6,7 @@ import com.example.productsStore.domain.model.CartItem
 sealed interface CartIntent : CartEvent {
     data class OpenProduct(val productId: Int) : CartIntent
     data object ClearCart : CartIntent
+    data class ReminderChecked(val enabled: Boolean) : CartIntent
 }
 
 /** Одноразовые UI-события (Effect / News в KoTEA). */
@@ -17,6 +18,7 @@ sealed interface CartEffect {
 sealed interface CartCommand {
     data object Observe : CartCommand
     data object Clear : CartCommand
+    data class SetReminderEnabled(val enabled: Boolean) : CartCommand
 }
 
 /** Все события, поступающие в [CartUpdate]. */
