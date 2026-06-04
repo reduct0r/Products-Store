@@ -46,7 +46,7 @@
             android:textAppearance="?attr/textAppearanceBodyLarge"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/productTitle"
-            tools:text="999 ₽" />
+            tools:text="$999.00" />
 
         <TextView
             android:id="@+id/productBrand"

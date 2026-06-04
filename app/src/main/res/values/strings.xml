@@ -2,7 +2,7 @@
     <string name="app_name">ProductsStore</string>
     <string name="products_title">Товары</string>
     <string name="product_detail_title">Товар</string>
-    <string name="product_price_format">%.2f ₽</string>
+    <string name="product_price_format">$%.2f</string>
     <string name="detail_rating_format">%.2f</string>
     <string name="detail_weight_format">%d</string>
     <string name="detail_label_title">Название</string>

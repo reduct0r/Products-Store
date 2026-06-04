@@ -5,9 +5,11 @@ import com.example.productsStore.domain.usecase.ObserveCartUseCase
 import com.example.productsStore.domain.usecase.SetCartReminderEnabledUseCase
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.emptyFlow
+import kotlinx.coroutines.flow.flatMapMerge
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.merge
 import ru.tinkoff.kotea.core.CommandsFlowHandler
 
 class CartCommandsFlowHandler(
@@ -17,11 +19,11 @@ class CartCommandsFlowHandler(
 ) : CommandsFlowHandler<CartCommand, CartEvent> {
 
     @OptIn(ExperimentalCoroutinesApi::class)
-    override fun handle(commands: Flow<CartCommand>): Flow<CartEvent> =
-        commands.flatMapLatest { command ->
+    override fun handle(commands: Flow<CartCommand>): Flow<CartEvent> {
+        val cartUpdates = observeCart().map { items -> CartInternalEvent.ItemsUpdated(items) }
+        val commandResults = commands.flatMapMerge { command ->
             when (command) {
-                CartCommand.Observe ->
-                    observeCart().map { items -> CartInternalEvent.ItemsUpdated(items) }
+                CartCommand.Observe -> emptyFlow()
                 CartCommand.Clear -> flow {
                     clearCart()
                 }
@@ -30,4 +32,6 @@ class CartCommandsFlowHandler(
                 }
             }
         }
+        return merge(cartUpdates, commandResults)
+    }
 }
