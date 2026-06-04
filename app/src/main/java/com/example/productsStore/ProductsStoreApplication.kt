@@ -8,5 +8,6 @@ class ProductsStoreApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         AppGraph.init(this)
+        AppGraph.networkConnectivityRepository.startMonitoring()
     }
 }
