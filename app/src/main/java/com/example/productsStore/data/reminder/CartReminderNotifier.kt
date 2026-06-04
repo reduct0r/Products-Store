@@ -1,4 +1,4 @@
-package com.example.productsStore.reminder
+package com.example.productsStore.data.reminder
 
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -9,14 +9,17 @@ import androidx.core.app.NotificationCompat
 import com.example.productsStore.MainActivity
 import com.example.productsStore.R
 import com.example.productsStore.domain.model.CartItem
+import com.example.productsStore.domain.reminder.CartReminderNotifications
 import com.example.productsStore.ui.ARG_PRODUCT_ID
 
-class CartReminderNotifier(private val context: Context) {
+class CartReminderNotifier(
+    private val context: Context,
+) : CartReminderNotifications {
 
     private val notificationManager =
         context.getSystemService(NotificationManager::class.java)
 
-    fun show(items: List<CartItem>) {
+    override fun show(items: List<CartItem>) {
         ensureChannel()
         items.forEach { item -> showForItem(item) }
     }

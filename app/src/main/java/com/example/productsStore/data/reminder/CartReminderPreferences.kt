@@ -1,8 +1,8 @@
-package com.example.productsStore.reminder
+package com.example.productsStore.data.reminder
 
 import android.content.Context
 
-class CartReminderPreferences(context: Context) {
+internal class CartReminderPreferences(context: Context) {
 
     private val prefs = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 

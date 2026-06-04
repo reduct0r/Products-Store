@@ -1,11 +1,11 @@
-package com.example.productsStore.reminder
+package com.example.productsStore.data.reminder
 
 import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 
-class CartReminderScheduler(private val context: Context) {
+internal class CartReminderScheduler(private val context: Context) {
 
     private val alarmManager = context.getSystemService(AlarmManager::class.java)
 

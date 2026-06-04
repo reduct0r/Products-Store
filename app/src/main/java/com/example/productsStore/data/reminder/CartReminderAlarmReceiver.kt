@@ -1,4 +1,4 @@
-package com.example.productsStore.reminder
+package com.example.productsStore.data.reminder
 
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -11,14 +11,10 @@ import kotlinx.coroutines.launch
 class CartReminderAlarmReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent?) {
-        if (!CartReminderPreferences(context).isEnabled()) return
         val pendingResult = goAsync()
         CoroutineScope(Dispatchers.IO).launch {
             try {
-                val items = AppGraph.getCartItemsUseCase()
-                if (items.isNotEmpty()) {
-                    CartReminderNotifier(context).show(items)
-                }
+                AppGraph.showCartReminderNotificationsUseCase()
             } finally {
                 pendingResult.finish()
             }
