@@ -6,6 +6,10 @@ import android.view.Menu
 import android.view.MenuItem
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.os.bundleOf
+import androidx.core.view.isVisible
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.AppBarConfiguration
@@ -13,7 +17,9 @@ import androidx.navigation.ui.navigateUp
 import androidx.navigation.ui.setupActionBarWithNavController
 import com.example.productsStore.databinding.ActivityMainBinding
 import com.example.productsStore.data.reminder.CartReminderNotifier
+import com.example.productsStore.di.AppGraph
 import com.example.productsStore.ui.ARG_PRODUCT_ID
+import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
 
@@ -34,12 +40,23 @@ class MainActivity : AppCompatActivity() {
         appBarConfiguration = AppBarConfiguration(setOf(R.id.productsListFragment))
         setupActionBarWithNavController(navController, appBarConfiguration)
         handleNotificationIntent(intent)
+        observeNetworkState()
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
         handleNotificationIntent(intent)
+    }
+
+    private fun observeNetworkState() {
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                AppGraph.observeNetworkConnectivityUseCase().collect { isOnline ->
+                    binding.offlineBanner.isVisible = !isOnline
+                }
+            }
+        }
     }
 
     private fun handleNotificationIntent(intent: Intent?) {

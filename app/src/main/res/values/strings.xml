@@ -27,4 +27,5 @@
     <string name="cart_reminder_notification_title">В вашей корзине: %d!</string>
     <string name="cart_reminder_open_details">Подробнее</string>
     <string name="cart_reminder_channel_name">Напоминания о корзине</string>
+    <string name="offline_indicator">Работа в офлайне</string>
 </resources>
