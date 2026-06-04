@@ -18,6 +18,7 @@ import com.example.productsStore.databinding.FragmentProductsListBinding
 import com.example.productsStore.di.AppGraph
 import com.example.productsStore.ui.ARG_PRODUCT_ID
 import com.example.productsStore.ui.asString
+import com.example.productsStore.ui.navigateSafely
 import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.launch
 import ru.tinkoff.kotea.android.storeViaViewModel
@@ -72,7 +73,7 @@ class ProductsListFragment : Fragment() {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) {
                 store.news.collect { effect ->
                     if (effect is ProductsEffect.NavigateToProductDetail) {
-                        findNavController().navigate(
+                        findNavController().navigateSafely(
                             R.id.action_productsListFragment_to_productDetailFragment,
                             bundleOf(ARG_PRODUCT_ID to effect.productId),
                         )
@@ -94,7 +95,11 @@ class ProductsListFragment : Fragment() {
             loadingMore.isVisible = state.isLoadingMore
             errorGroup.isVisible = state.error != null && !state.isLoading
             errorText.text = state.error?.asString(requireContext()).orEmpty()
-            recycler.isVisible = state.error == null || state.items.isNotEmpty()
+            val showList = state.error == null && state.items.isNotEmpty()
+            recycler.isVisible = showList
+            emptyText.isVisible = !state.isLoading &&
+                state.error == null &&
+                state.items.isEmpty()
             adapter.submitList(state.items)
 
             if (!state.showFooterError) {

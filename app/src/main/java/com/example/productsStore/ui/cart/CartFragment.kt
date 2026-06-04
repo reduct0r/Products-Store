@@ -21,6 +21,9 @@ import com.example.productsStore.R
 import com.example.productsStore.databinding.FragmentCartBinding
 import com.example.productsStore.di.AppGraph
 import com.example.productsStore.ui.ARG_PRODUCT_ID
+import com.example.productsStore.ui.navigateSafely
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.launch
 import ru.tinkoff.kotea.android.storeViaViewModel
 import ru.tinkoff.kotea.core.Store
@@ -69,7 +72,7 @@ class CartFragment : Fragment() {
         with(binding) {
             recycler.layoutManager = LinearLayoutManager(requireContext())
             recycler.adapter = adapter
-            clearCartButton.setOnClickListener { store.dispatch(CartIntent.ClearCart) }
+            clearCartButton.setOnClickListener { showClearCartConfirmation() }
             bindReminderCheckBox()
         }
 
@@ -83,7 +86,7 @@ class CartFragment : Fragment() {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) {
                 store.news.collect { effect ->
                     if (effect is CartEffect.NavigateToProductDetail) {
-                        findNavController().navigate(
+                        findNavController().navigateSafely(
                             R.id.action_cartFragment_to_productDetailFragment,
                             bundleOf(ARG_PRODUCT_ID to effect.productId),
                         )
@@ -99,8 +102,26 @@ class CartFragment : Fragment() {
         _binding = null
     }
 
+    private fun showClearCartConfirmation() {
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.clear_cart_confirm_title)
+            .setMessage(R.string.clear_cart_confirm_message)
+            .setPositiveButton(R.string.clear_cart_confirm_positive) { _, _ ->
+                store.dispatch(CartIntent.ClearCart)
+                Snackbar.make(binding.root, R.string.cart_cleared, Snackbar.LENGTH_SHORT).show()
+            }
+            .setNegativeButton(R.string.clear_cart_confirm_negative, null)
+            .show()
+    }
+
     private fun bindReminderCheckBox() {
         binding.reminderCheckBox.setOnCheckedChangeListener { _, isChecked ->
+            if (isChecked && adapter.itemCount == 0) {
+                setReminderCheckedSilently(false)
+                Snackbar.make(binding.root, R.string.cart_reminder_requires_items, Snackbar.LENGTH_SHORT)
+                    .show()
+                return@setOnCheckedChangeListener
+            }
             if (isChecked && needsNotificationPermission() && !hasNotificationPermission()) {
                 setReminderCheckedSilently(false)
                 requestNotificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
@@ -123,6 +144,7 @@ class CartFragment : Fragment() {
             emptyText.isVisible = state.isEmpty
             recycler.isVisible = !state.isEmpty
             clearCartButton.isVisible = state.showClearButton
+            reminderCheckBox.isEnabled = !state.isEmpty
             if (reminderCheckBox.isChecked != state.reminderEnabled) {
                 setReminderCheckedSilently(state.reminderEnabled)
             }
