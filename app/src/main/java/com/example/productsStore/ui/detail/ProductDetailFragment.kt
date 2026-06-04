@@ -51,8 +51,10 @@ class ProductDetailFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        binding.retryButton.setOnClickListener { viewModel.load() }
-        binding.addToCartButton.setOnClickListener { viewModel.addToCart() }
+        with(binding) {
+            retryButton.setOnClickListener { viewModel.load() }
+            addToCartButton.setOnClickListener { viewModel.addToCart() }
+        }
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {

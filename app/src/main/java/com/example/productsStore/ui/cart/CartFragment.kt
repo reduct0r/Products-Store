@@ -55,9 +55,11 @@ class CartFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        binding.recycler.layoutManager = LinearLayoutManager(requireContext())
-        binding.recycler.adapter = adapter
-        binding.clearCartButton.setOnClickListener { viewModel.clearCart() }
+        with(binding) {
+            recycler.layoutManager = LinearLayoutManager(requireContext())
+            recycler.adapter = adapter
+            clearCartButton.setOnClickListener { viewModel.clearCart() }
+        }
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {

@@ -35,13 +35,15 @@ class ProductsRepositoryImplTest {
 
     @Test
     fun `fresh cache returns db data without network`() = runTest {
-        val cached = TestFixtures.productDetailEntity(cachedAt = TestFixtures.freshCachedAt(now))
-        coEvery { productDetailDao.getById(TestFixtures.PRODUCT_ID) } returns cached
+        val product = TestFixtures.productDetailEntity(
+            cachedAt = System.currentTimeMillis() - 60_000,
+        )
+        coEvery { productDetailDao.getById(TestFixtures.PRODUCT_ID) } returns product
 
         val result = repository.getProductById(TestFixtures.PRODUCT_ID)
 
-        assertEquals(cached.id, result.product.id)
-        assertEquals(cached.title, result.product.title)
+        assertEquals(product.id, result.product.id)
+        assertEquals(product.title, result.product.title)
         assertFalse(result.isStale)
         coVerify(exactly = 0) { api.getProduct(any()) }
         coVerify(exactly = 0) { productDetailDao.upsert(any()) }
@@ -49,9 +51,9 @@ class ProductsRepositoryImplTest {
 
     @Test
     fun `stale cache fetches network and updates db`() = runTest {
-        val cached = TestFixtures.productDetailEntity(cachedAt = TestFixtures.staleCachedAt(now))
+        val product = TestFixtures.productDetailEntity(cachedAt = TestFixtures.staleCachedAt(now))
         val dto = TestFixtures.productDetailDto()
-        coEvery { productDetailDao.getById(TestFixtures.PRODUCT_ID) } returns cached
+        coEvery { productDetailDao.getById(TestFixtures.PRODUCT_ID) } returns product
         coEvery { api.getProduct(TestFixtures.PRODUCT_ID) } returns dto
 
         val entitySlot = slot<com.example.productsStore.data.local.entity.ProductDetailEntity>()
@@ -82,14 +84,14 @@ class ProductsRepositoryImplTest {
 
     @Test
     fun `network error with stale cache returns stale db data`() = runTest {
-        val cached = TestFixtures.productDetailEntity(cachedAt = TestFixtures.staleCachedAt(now))
-        coEvery { productDetailDao.getById(TestFixtures.PRODUCT_ID) } returns cached
+        val product = TestFixtures.productDetailEntity(cachedAt = TestFixtures.staleCachedAt(now))
+        coEvery { productDetailDao.getById(TestFixtures.PRODUCT_ID) } returns product
         coEvery { api.getProduct(TestFixtures.PRODUCT_ID) } throws IOException("offline")
 
         val result = repository.getProductById(TestFixtures.PRODUCT_ID)
 
         assertTrue(result.isStale)
-        assertEquals(cached.title, result.product.title)
+        assertEquals(product.title, result.product.title)
         coVerify(exactly = 0) { productDetailDao.upsert(any()) }
     }
 

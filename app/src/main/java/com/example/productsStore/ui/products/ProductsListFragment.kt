@@ -62,11 +62,12 @@ class ProductsListFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        binding.recycler.layoutManager = LinearLayoutManager(requireContext())
-        binding.recycler.adapter = adapter
-        binding.recycler.addOnScrollListener(PaginationScrollListener(pageSize) { viewModel.loadMore() })
-
-        binding.retryButton.setOnClickListener { viewModel.retry() }
+        with(binding) {
+            recycler.layoutManager = LinearLayoutManager(requireContext())
+            recycler.adapter = adapter
+            recycler.addOnScrollListener(PaginationScrollListener(pageSize) { viewModel.loadMore() })
+            retryButton.setOnClickListener { viewModel.retry() }
+        }
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {

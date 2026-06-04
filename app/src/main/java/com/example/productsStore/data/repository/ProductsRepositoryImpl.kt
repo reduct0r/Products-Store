@@ -29,22 +29,21 @@ class ProductsRepositoryImpl(
     }
 
     override suspend fun getProductById(id: Int): ProductDetailResult {
-        val now = nowMillis()
-        val cached = productDetailDao.getById(id)
+        val product = productDetailDao.getById(id)
 
-        if (cached != null && ProductDetailCachePolicy.isFresh(cached.cachedAt, now)) {
-            return ProductDetailResult(product = cached.toDomain(), isStale = false)
+        if (product != null && ProductDetailCachePolicy.isFresh(product.cachedAt)) {
+            return ProductDetailResult(product = product.toDomain(), isStale = false)
         }
 
         return try {
             val fromNetwork = api.getProduct(id).toDomain()
-            productDetailDao.upsert(fromNetwork.toEntity(cachedAt = now))
+            productDetailDao.upsert(fromNetwork.toEntity(cachedAt = nowMillis()))
             ProductDetailResult(product = fromNetwork, isStale = false)
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (_: Exception) {
-            if (cached != null) {
-                ProductDetailResult(product = cached.toDomain(), isStale = true)
+            if (product != null) {
+                ProductDetailResult(product = product.toDomain(), isStale = true)
             } else {
                 throw NetworkProductDetailException()
             }
