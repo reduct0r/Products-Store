@@ -35,7 +35,7 @@ internal class CartReminderScheduler(private val context: Context) {
     }
 
     companion object {
-        const val INTERVAL_MS = 10 * 1000L
+        const val INTERVAL_MS = 60 * 60 * 1000L
         private const val REQUEST_CODE = 1001
     }
 }
