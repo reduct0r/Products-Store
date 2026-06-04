@@ -16,6 +16,7 @@ import com.example.productsStore.domain.usecase.GetProductDetailUseCase
 import com.example.productsStore.domain.usecase.GetProductsPageUseCase
 import com.example.productsStore.domain.usecase.IsCartReminderEnabledUseCase
 import com.example.productsStore.domain.usecase.ObserveCartUseCase
+import com.example.productsStore.domain.usecase.RestoreCartRemindersOnBootUseCase
 import com.example.productsStore.domain.usecase.SetCartReminderEnabledUseCase
 import com.example.productsStore.domain.usecase.ShowCartReminderNotificationsUseCase
 
@@ -86,5 +87,9 @@ object AppGraph {
             getCartItems = getCartItemsUseCase,
             notifications = cartReminderNotifications,
         )
+    }
+
+    val restoreCartRemindersOnBootUseCase: RestoreCartRemindersOnBootUseCase by lazy {
+        RestoreCartRemindersOnBootUseCase(cartReminderRepository)
     }
 }
