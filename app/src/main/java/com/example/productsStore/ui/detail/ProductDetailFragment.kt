@@ -63,8 +63,7 @@ class ProductDetailFragment : Fragment() {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) {
                 store.news.collect { effect ->
                     if (effect is ProductDetailEffect.AddedToCart) {
-                        Snackbar.make(binding.root, getString(R.string.added_to_cart), Snackbar.LENGTH_SHORT)
-                            .show()
+                        showAddedToCartSnackbar()
                     }
                 }
             }
@@ -114,6 +113,17 @@ class ProductDetailFragment : Fragment() {
                 }
             }
         }
+    }
+
+    private fun showAddedToCartSnackbar() {
+        val anchor = when {
+            binding.addToCartButton.isVisible -> binding.addToCartButton
+            binding.scrollContent.isVisible -> binding.scrollContent
+            else -> binding.root
+        }
+        Snackbar.make(binding.root, getString(R.string.added_to_cart), Snackbar.LENGTH_SHORT)
+            .setAnchorView(anchor)
+            .show()
     }
 
     private fun bindImage(imageUrl: String) {
