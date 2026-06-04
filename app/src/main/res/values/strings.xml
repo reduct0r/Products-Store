@@ -2,7 +2,7 @@
     <string name="app_name">ProductsStore</string>
     <string name="products_title">Товары</string>
     <string name="product_detail_title">Товар</string>
-    <string name="product_price_format">%.2f</string>
+    <string name="product_price_format">%.2f ₽</string>
     <string name="detail_rating_format">%.2f</string>
     <string name="detail_weight_format">%d</string>
     <string name="detail_label_title">Название</string>
@@ -27,5 +27,13 @@
     <string name="cart_reminder_notification_title">В вашей корзине: %d!</string>
     <string name="cart_reminder_open_details">Подробнее</string>
     <string name="cart_reminder_channel_name">Напоминания о корзине</string>
-    <string name="offline_indicator">Работа в офлайне</string>
+    <string name="offline_indicator">Нет подключения к интернету</string>
+    <string name="products_empty">Товары не найдены</string>
+    <string name="cart_cleared">Корзина очищена</string>
+    <string name="clear_cart_confirm_title">Очистить корзину?</string>
+    <string name="clear_cart_confirm_message">Все товары будут удалены из корзины.</string>
+    <string name="clear_cart_confirm_positive">Очистить</string>
+    <string name="clear_cart_confirm_negative">Отмена</string>
+    <string name="cart_reminder_requires_items">Добавьте товары в корзину, чтобы включить напоминание</string>
+    <string name="action_cart_content_description">Открыть корзину</string>
 </resources>

@@ -4,6 +4,7 @@
 
     <item
         android:id="@+id/action_cart"
+        android:contentDescription="@string/action_cart_content_description"
         android:icon="@drawable/outline_shopping_cart_24"
         android:title="@string/cart_title"
         app:showAsAction="ifRoom" />
