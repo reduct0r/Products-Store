@@ -19,6 +19,7 @@ import com.example.productsStore.databinding.ActivityMainBinding
 import com.example.productsStore.data.reminder.CartReminderNotifier
 import com.example.productsStore.di.AppGraph
 import com.example.productsStore.ui.ARG_PRODUCT_ID
+import com.example.productsStore.ui.navigateSafely
 import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
@@ -64,10 +65,7 @@ class MainActivity : AppCompatActivity() {
         if (productId < 0) return
         intent.removeExtra(CartReminderNotifier.EXTRA_PRODUCT_ID)
         binding.root.post {
-            if (navController.currentDestination?.id == R.id.productDetailFragment) {
-                navController.popBackStack()
-            }
-            navController.navigate(
+            navController.navigateSafely(
                 R.id.productDetailFragment,
                 bundleOf(ARG_PRODUCT_ID to productId),
             )
@@ -82,7 +80,7 @@ class MainActivity : AppCompatActivity() {
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         if (item.itemId == R.id.action_cart) {
             if (navController.currentDestination?.id != R.id.cartFragment) {
-                navController.navigate(R.id.cartFragment)
+                navController.navigateSafely(R.id.cartFragment)
             }
             return true
         }
