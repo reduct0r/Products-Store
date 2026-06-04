@@ -23,11 +23,11 @@ class CartCommandsFlowHandler(
         val cartUpdates = observeCart().map { items -> CartInternalEvent.ItemsUpdated(items) }
         val commandResults = commands.flatMapMerge { command ->
             when (command) {
-                CartCommand.Observe -> emptyFlow()
-                CartCommand.Clear -> flow {
+                CartCommand.Observe -> emptyFlow<CartEvent>()
+                CartCommand.Clear -> flow<CartEvent> {
                     clearCart()
                 }
-                is CartCommand.SetReminderEnabled -> flow {
+                is CartCommand.SetReminderEnabled -> flow<CartEvent> {
                     setCartReminderEnabled(command.enabled)
                 }
             }
