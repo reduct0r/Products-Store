@@ -116,14 +116,21 @@ class ProductDetailFragment : Fragment() {
     }
 
     private fun showAddedToCartSnackbar() {
+        val activity = requireActivity()
+        val toolbar = activity.findViewById<View>(R.id.toolbar)
+        val offlineBanner = activity.findViewById<View>(R.id.offlineBanner)
         val anchor = when {
-            binding.addToCartButton.isVisible -> binding.addToCartButton
-            binding.scrollContent.isVisible -> binding.scrollContent
-            else -> binding.root
+            offlineBanner?.isVisible == true -> offlineBanner
+            toolbar != null -> toolbar
+            else -> null
         }
-        Snackbar.make(binding.root, getString(R.string.added_to_cart), Snackbar.LENGTH_SHORT)
-            .setAnchorView(anchor)
-            .show()
+        val snackbar = Snackbar.make(
+            activity.window.decorView,
+            getString(R.string.added_to_cart),
+            Snackbar.LENGTH_SHORT,
+        )
+        anchor?.let { snackbar.setAnchorView(it) }
+        snackbar.show()
     }
 
     private fun bindImage(imageUrl: String) {
