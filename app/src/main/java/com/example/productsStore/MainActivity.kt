@@ -12,7 +12,7 @@ import androidx.navigation.ui.AppBarConfiguration
 import androidx.navigation.ui.navigateUp
 import androidx.navigation.ui.setupActionBarWithNavController
 import com.example.productsStore.databinding.ActivityMainBinding
-import com.example.productsStore.reminder.CartReminderNotifier
+import com.example.productsStore.data.reminder.CartReminderNotifier
 import com.example.productsStore.ui.ARG_PRODUCT_ID
 
 class MainActivity : AppCompatActivity() {

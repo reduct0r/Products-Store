@@ -24,11 +24,11 @@
         </activity>
 
         <receiver
-            android:name=".reminder.CartReminderAlarmReceiver"
+            android:name=".data.reminder.CartReminderAlarmReceiver"
             android:exported="false" />
 
         <receiver
-            android:name=".reminder.CartReminderBootReceiver"
+            android:name=".data.reminder.CartReminderBootReceiver"
             android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />

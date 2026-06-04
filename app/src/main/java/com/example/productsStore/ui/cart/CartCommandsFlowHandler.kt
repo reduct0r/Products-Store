@@ -2,8 +2,7 @@ package com.example.productsStore.ui.cart
 
 import com.example.productsStore.domain.usecase.ClearCartUseCase
 import com.example.productsStore.domain.usecase.ObserveCartUseCase
-import com.example.productsStore.reminder.CartReminderPreferences
-import com.example.productsStore.reminder.CartReminderScheduler
+import com.example.productsStore.domain.usecase.SetCartReminderEnabledUseCase
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flatMapLatest
@@ -14,8 +13,7 @@ import ru.tinkoff.kotea.core.CommandsFlowHandler
 class CartCommandsFlowHandler(
     private val observeCart: ObserveCartUseCase,
     private val clearCart: ClearCartUseCase,
-    private val reminderPreferences: CartReminderPreferences,
-    private val reminderScheduler: CartReminderScheduler,
+    private val setCartReminderEnabled: SetCartReminderEnabledUseCase,
 ) : CommandsFlowHandler<CartCommand, CartEvent> {
 
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -28,12 +26,7 @@ class CartCommandsFlowHandler(
                     clearCart()
                 }
                 is CartCommand.SetReminderEnabled -> flow {
-                    reminderPreferences.setEnabled(command.enabled)
-                    if (command.enabled) {
-                        reminderScheduler.schedule()
-                    } else {
-                        reminderScheduler.cancel()
-                    }
+                    setCartReminderEnabled(command.enabled)
                 }
             }
         }

@@ -1,8 +1,12 @@
 package com.example.productsStore.di
 
 import android.content.Context
+import com.example.productsStore.data.reminder.CartReminderNotifier
+import com.example.productsStore.data.repository.CartReminderRepositoryImpl
 import com.example.productsStore.data.repository.CartRepositoryImpl
 import com.example.productsStore.data.repository.ProductsRepositoryImpl
+import com.example.productsStore.domain.reminder.CartReminderNotifications
+import com.example.productsStore.domain.repository.CartReminderRepository
 import com.example.productsStore.domain.repository.CartRepository
 import com.example.productsStore.domain.repository.ProductsRepository
 import com.example.productsStore.domain.usecase.AddToCartUseCase
@@ -10,9 +14,10 @@ import com.example.productsStore.domain.usecase.ClearCartUseCase
 import com.example.productsStore.domain.usecase.GetCartItemsUseCase
 import com.example.productsStore.domain.usecase.GetProductDetailUseCase
 import com.example.productsStore.domain.usecase.GetProductsPageUseCase
+import com.example.productsStore.domain.usecase.IsCartReminderEnabledUseCase
 import com.example.productsStore.domain.usecase.ObserveCartUseCase
-import com.example.productsStore.reminder.CartReminderPreferences
-import com.example.productsStore.reminder.CartReminderScheduler
+import com.example.productsStore.domain.usecase.SetCartReminderEnabledUseCase
+import com.example.productsStore.domain.usecase.ShowCartReminderNotificationsUseCase
 
 object AppGraph {
 
@@ -33,6 +38,14 @@ object AppGraph {
 
     private val cartRepository: CartRepository by lazy {
         CartRepositoryImpl(cartDao = database.cartDao())
+    }
+
+    val cartReminderRepository: CartReminderRepository by lazy {
+        CartReminderRepositoryImpl(applicationContext)
+    }
+
+    private val cartReminderNotifications: CartReminderNotifications by lazy {
+        CartReminderNotifier(applicationContext)
     }
 
     val getProductsPageUseCase: GetProductsPageUseCase by lazy {
@@ -59,11 +72,19 @@ object AppGraph {
         GetCartItemsUseCase(cartRepository)
     }
 
-    val cartReminderPreferences: CartReminderPreferences by lazy {
-        CartReminderPreferences(applicationContext)
+    val setCartReminderEnabledUseCase: SetCartReminderEnabledUseCase by lazy {
+        SetCartReminderEnabledUseCase(cartReminderRepository)
     }
 
-    val cartReminderScheduler: CartReminderScheduler by lazy {
-        CartReminderScheduler(applicationContext)
+    val isCartReminderEnabledUseCase: IsCartReminderEnabledUseCase by lazy {
+        IsCartReminderEnabledUseCase(cartReminderRepository)
+    }
+
+    val showCartReminderNotificationsUseCase: ShowCartReminderNotificationsUseCase by lazy {
+        ShowCartReminderNotificationsUseCase(
+            cartReminderRepository = cartReminderRepository,
+            getCartItems = getCartItemsUseCase,
+            notifications = cartReminderNotifications,
+        )
     }
 }

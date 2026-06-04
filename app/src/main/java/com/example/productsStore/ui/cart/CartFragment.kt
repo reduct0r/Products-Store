@@ -36,8 +36,8 @@ class CartFragment : Fragment() {
         storeFactory?.invoke() ?: createCartStore(
             observeCart = AppGraph.observeCartUseCase,
             clearCart = AppGraph.clearCartUseCase,
-            reminderPreferences = AppGraph.cartReminderPreferences,
-            reminderScheduler = AppGraph.cartReminderScheduler,
+            setCartReminderEnabled = AppGraph.setCartReminderEnabledUseCase,
+            isCartReminderEnabled = AppGraph.isCartReminderEnabledUseCase,
         )
     }
 
