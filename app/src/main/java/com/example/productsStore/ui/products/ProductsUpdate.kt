@@ -9,7 +9,7 @@ class ProductsUpdate : DslUpdate<ProductsListState, ProductsEvent, ProductsComma
     override fun NextBuilder.update(event: ProductsEvent) {
         when (event) {
             is ProductsIntent -> handleIntent(event)
-            is ProductsInternalEvent -> handleInternal(event)
+            is ProductsInternalEvent -> handleUIEvent(event)
         }
     }
 
@@ -44,7 +44,7 @@ class ProductsUpdate : DslUpdate<ProductsListState, ProductsEvent, ProductsComma
         }
     }
 
-    private fun NextBuilder.handleInternal(event: ProductsInternalEvent) {
+    private fun NextBuilder.handleUIEvent(event: ProductsInternalEvent) {
         when (event) {
             is ProductsInternalEvent.FirstPageLoaded -> {
                 state {

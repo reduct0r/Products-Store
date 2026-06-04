@@ -12,7 +12,7 @@ class ProductDetailUpdate : DslUpdate<
     override fun NextBuilder.update(event: ProductDetailEvent) {
         when (event) {
             is ProductDetailIntent -> handleIntent(event)
-            is ProductDetailInternalEvent -> handleInternal(event)
+            is ProductDetailInternalEvent -> handleUIEvent(event)
         }
     }
 
@@ -29,7 +29,7 @@ class ProductDetailUpdate : DslUpdate<
         }
     }
 
-    private fun NextBuilder.handleInternal(event: ProductDetailInternalEvent) {
+    private fun NextBuilder.handleUIEvent(event: ProductDetailInternalEvent) {
         when (event) {
             is ProductDetailInternalEvent.Loaded -> {
                 state {

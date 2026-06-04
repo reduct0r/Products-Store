@@ -7,10 +7,14 @@ import androidx.fragment.app.testing.FragmentScenario
 import androidx.fragment.app.testing.launchFragmentInContainer
 import com.example.productsStore.domain.model.ProductDetail
 import com.example.productsStore.ui.ARG_PRODUCT_ID
+import com.example.productsStore.ui.cart.CartEffect
+import com.example.productsStore.ui.cart.CartEvent
 import com.example.productsStore.ui.cart.CartFragment
 import com.example.productsStore.ui.cart.CartItemUi
 import com.example.productsStore.ui.cart.CartState
 import com.example.productsStore.ui.cart.CartUpdate
+import com.example.productsStore.ui.detail.ProductDetailEffect
+import com.example.productsStore.ui.detail.ProductDetailEvent
 import com.example.productsStore.ui.detail.ProductDetailFragment
 import com.example.productsStore.ui.detail.ProductDetailState
 import com.example.productsStore.ui.detail.ProductDetailUpdate
@@ -39,8 +43,8 @@ object UiTestSupport {
 
     fun productDetailStore(state: ProductDetailState): Store<
         ProductDetailState,
-        com.example.productsStore.ui.detail.ProductDetailEvent,
-        com.example.productsStore.ui.detail.ProductDetailEffect,
+        ProductDetailEvent,
+        ProductDetailEffect,
         > = KoteaStore(
         initialState = state,
         update = ProductDetailUpdate(),
@@ -48,8 +52,8 @@ object UiTestSupport {
 
     fun cartStore(state: CartState): Store<
         CartState,
-        com.example.productsStore.ui.cart.CartEvent,
-        com.example.productsStore.ui.cart.CartEffect,
+        CartEvent,
+        CartEffect,
         > = KoteaStore(
         initialState = state,
         update = CartUpdate(),
