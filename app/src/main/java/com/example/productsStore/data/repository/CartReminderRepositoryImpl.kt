@@ -5,15 +5,23 @@ import com.example.productsStore.data.reminder.CartReminderPreferences
 import com.example.productsStore.data.reminder.CartReminderScheduler
 import com.example.productsStore.domain.repository.CartReminderRepository
 
-class CartReminderRepositoryImpl(
-    private val preferences: CartReminderPreferences,
-    private val scheduler: CartReminderScheduler,
-) : CartReminderRepository {
+class CartReminderRepositoryImpl : CartReminderRepository {
 
-    constructor(context: Context) : this(
-        preferences = CartReminderPreferences(context),
-        scheduler = CartReminderScheduler(context),
-    )
+    private val preferences: CartReminderPreferences
+    private val scheduler: CartReminderScheduler
+
+    constructor(context: Context) {
+        preferences = CartReminderPreferences(context)
+        scheduler = CartReminderScheduler(context)
+    }
+
+    internal constructor(
+        preferences: CartReminderPreferences,
+        scheduler: CartReminderScheduler,
+    ) {
+        this.preferences = preferences
+        this.scheduler = scheduler
+    }
 
     override fun isEnabled(): Boolean = preferences.isEnabled()
 
