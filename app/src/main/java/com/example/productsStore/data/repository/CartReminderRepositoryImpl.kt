@@ -6,11 +6,14 @@ import com.example.productsStore.data.reminder.CartReminderScheduler
 import com.example.productsStore.domain.repository.CartReminderRepository
 
 class CartReminderRepositoryImpl(
-    context: Context,
+    private val preferences: CartReminderPreferences,
+    private val scheduler: CartReminderScheduler,
 ) : CartReminderRepository {
 
-    private val preferences = CartReminderPreferences(context)
-    private val scheduler = CartReminderScheduler(context)
+    constructor(context: Context) : this(
+        preferences = CartReminderPreferences(context),
+        scheduler = CartReminderScheduler(context),
+    )
 
     override fun isEnabled(): Boolean = preferences.isEnabled()
 
@@ -24,6 +27,7 @@ class CartReminderRepositoryImpl(
     }
 
     override fun restoreScheduleIfEnabled() {
+        scheduler.cancel()
         if (isEnabled()) {
             scheduler.schedule()
         }
