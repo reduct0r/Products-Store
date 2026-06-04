@@ -117,7 +117,7 @@ class ProductDetailFragment : Fragment() {
 
     private fun showAddedToCartSnackbar() {
         Snackbar.make(binding.root, getString(R.string.added_to_cart), Snackbar.LENGTH_SHORT)
-            .setAnchorView(binding.snackbarAnchor)
+            .setAnchorView(binding.addToCartButton)
             .show()
     }
 
